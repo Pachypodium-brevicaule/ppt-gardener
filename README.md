@@ -1,8 +1,14 @@
-# PPT Gardener · Beta
+# PPT Gardener · AI PowerPoint cleanup for existing slides
 
-**From layout cleanup to interactive HTML in PowerPoint.**
+**From layout cleanup to interactive HTML in PowerPoint.** Public beta.
 
-Ask your AI agent, “Can you clean up this PowerPoint?” PPT Gardener helps the agent arrange crowded slides and embed interactive HTML in selected areas of an existing PPTX. The title, surrounding text and other untouched objects stay editable.
+> “Can you clean up this PowerPoint without changing the design?”
+
+PPT Gardener is a Python CLI and an AI agent skill for editing an existing PPTX. Fix overlapping photos, turn notes into an editable table, or embed a **clickable gallery** and compare two rows without leaving the slide. Surrounding titles and text stay editable. For scattered photos and numbers in prose, an agent or a person maps the source objects first.
+
+**[Try the photo gallery](https://pachypodium-brevicaule.github.io/ppt-gardener/) · [Compare two rows](https://pachypodium-brevicaule.github.io/ppt-gardener/#compare)** · [한국어로 체험하기](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/)
+
+No installation or file upload. Switch between **Original**, **Layout** and **Interactive** in either example.
 
 [Download the beta](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-v0.1.0-beta.1.zip) · [English demo · 32 s](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4) · [Release notes](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1) · [한국어](README.ko.md)
 
@@ -10,14 +16,14 @@ Ask your AI agent, “Can you clean up this PowerPoint?” PPT Gardener helps th
 
 **Public beta · v0.1.0-beta.1** — Try a copy of a deck first. Office playback depends on the version and organization policy. The demo uses an illustrated PowerPoint window with real HTML states captured in a browser.
 
-## Try it before installing
+## How do I clean up a PowerPoint and keep the original design?
 
 - [Original PowerPoint](examples/before.pptx) → [Editable layout](examples/after.assets/structured.pptx) → [Interactive PowerPoint](examples/after.pptx)
 - [Photo gallery](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/gallery.html) · [Comparison table](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/comparison.html) — Download either HTML file and open it in a browser. No Python or Office installation is needed for these two examples.
 
 **Slide 1** starts with nine overlapping exhibition photos. After alignment, only the photo area becomes a gallery. Choose a thumbnail or use the arrows. The text beside it stays in place.
 
-**Slide 2** starts with maintenance notes. The agent maps 28 values into an editable table. In the interactive copy, select **Mill** and **Vision system**. All seven rows remain visible. The table shows a **29-minute difference** between 86 and 115 minutes of downtime.
+**Slide 2** starts with maintenance notes. The agent maps 28 values into an editable table. In the interactive copy, select **Mill** and **Vision system**. All seven rows remain visible. The table shows a **29-minute difference** between 86 and 115 minutes of total downtime. Clicking any cell selects its row. The metric stays on **Downtime**, even when you click a cell in **Longest stop**. A third selection replaces the oldest one.
 
 ![All seven machines remain visible when the mill and vision system are selected.](media/compare.png)
 
@@ -48,7 +54,11 @@ python ppt-gardener/scripts/audit.py examples/before.pptx demo-result.pptx
 
 The [example plan](examples/plan.json) belongs to that exact input file. Column 3 counts the equipment name as column 1. The output includes `demo-result.assets/structured.pptx` for native editing, a source map and a report. Keep the adjacent assets folder for audits.
 
-## Clean up your own PPTX
+## How do I fix overlapping pictures and messy slides in my own PPTX?
+
+Start with `inspect` and read `recovery_candidates`. Hints can be absent when another layout already matched. For overlapping pictures or unstructured numbers, follow the [plan guide](ppt-gardener/references/recovery.md) **before** relying on automatic cleanup. A `photos` hint maps to a `gallery` region. For `numeric_notes`, first determine whether each figure belongs to a `records` or `matrix` table.
+
+For slides that already have a recognizable layout, run these commands from the repository root.
 
 ```sh
 python ppt-gardener/scripts/upgrade.py inspect input.pptx --summary
@@ -65,6 +75,22 @@ Inspect the proposed slides first. If the tool reports `held`, it leaves the ori
 | `high` | Also consider additional independent text sections. Preserve linked diagrams and comparisons. |
 
 Use `--style auto` to follow the deck's palette. Supported structures include photo grids, year charts with matching notes, grouped tables, records, long sections and focus lists. To compare two rows, choose a simple recovered records table and explicitly pass `--plan`, `--active high` and `--compare-column N`. [Options and limits](ppt-gardener/references/run.md)
+
+## Did it fix the slide I asked about?
+
+A successful package audit can still leave a problem slide untouched. The [evaluator](ppt-gardener/scripts/evaluate.py) in the [main checkout](https://github.com/Pachypodium-brevicaule/ppt-gardener/archive/refs/heads/main.zip) reports changes by slide. The original beta.1 release ZIP predates this command.
+
+```sh
+python ppt-gardener/scripts/evaluate.py examples/before.pptx examples/after.pptx --expect-slides 1,2
+```
+
+For your own deck, substitute the original and generated PPTX and list the requested slide numbers. Keep the matching `.assets` directory. Exit code 2 flags an unchanged requested slide. Review any remaining recovery hints. An XML change alone does not prove a better layout. Inspect the actual slide and test Office playback separately.
+
+## When should I embed HTML in PowerPoint?
+
+Use a photo gallery when the audience needs to see one picture at a time, or an interactive table when people choose the comparison during a meeting. For a single fixed conclusion, keep a plain table with one clear sentence. To embed a local HTML file you have already built, see [Office Interactive HTML](https://github.com/Pachypodium-brevicaule/office-interactive-html).
+
+**한국어** · [이 PPT 좀 깔끔하게 정리해 줘](README.ko.md) · [PPT 사진 정렬과 HTML 갤러리](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/) · [파워포인트 표 비교](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#compare)
 
 ## What the beta checks
 

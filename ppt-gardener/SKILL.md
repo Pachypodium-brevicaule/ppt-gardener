@@ -1,6 +1,6 @@
 ---
 name: ppt-gardener
-description: "Clean up an existing PowerPoint presentation or PPTX report. Use when asked to tidy slides, fix overlapping photos, align layouts, turn numeric notes into an editable table, compare rows, or embed an HTML gallery, chart or other interactive content in part of a slide. Use for 'Can you clean up this PowerPoint?', '이 PPT 좀 깔끔하게 정리해줘', '사진 정렬', 'PPT에 HTML 넣기' and requests for recommendations only. Preserve the original palette and the surrounding editable objects. Skip new decks and unrelated file conversions."
+description: "PowerPoint cleanup for existing PPTX reports. Clean up slide layouts while keeping the original design. Use when asked to tidy slides, fix overlapping photos, align layouts, turn numeric notes into an editable table, compare rows, or embed an HTML gallery, chart or other interactive content in part of a slide. Use for 'Can you clean up this PowerPoint?', '이 PPT 좀 깔끔하게 정리해줘', 'PPT 사진 정렬', '파워포인트 표 비교, PPT에 HTML 넣기' and requests for recommendations only. Preserve the original palette and the surrounding editable objects. Skip new decks and unrelated file conversions."
 ---
 
 # PPT Gardener · Beta
@@ -24,13 +24,13 @@ python scripts/upgrade.py clean "input.pptx" --active medium -o "clean.pptx"
 python scripts/audit.py "input.pptx" "clean.pptx"
 ```
 
-- Read `layouts`, `recovery_candidates`, `activation` and `levels`. The regions list includes candidates that may be held. Compare the slide that actually needs work with the selected slide numbers. Use `--layout 4,8` to restrict proposed layout work. Use `--no-layout` when moving neighbors is inappropriate. For explicit region keys, follow [selection options](references/run.md).
-- For scattered photos or prose records, read [recovery](references/recovery.md), run `scan`, then write a fresh plan using IDs and token references from this file. The agent supplies the judgment. Use `clean --plan` for that pass. A general cleanup should not end at a diagnosis when a safe plan can be made.
+- Read `layouts`, `recovery_candidates`, `activation` and `levels`. The regions list includes candidates that may be held. Inspect can omit recovery hints when a region already has another match. Use scan when the original includes numeric notes or scattered images even if a hint is missing. Compare the slide that actually needs work with the selected slide numbers. Use `--layout 4,8` to restrict proposed layout work. Use `--no-layout` when moving neighbors is inappropriate. For explicit region keys, follow [selection options](references/run.md).
+- For scattered photos or prose records, read [recovery](references/recovery.md), run `scan`, then write a fresh plan using IDs and token references from this file. A photos hint uses gallery in a plan. A numeric_notes hint needs records or matrix after review. The agent supplies the judgment. Use `clean --plan` for that pass. A general cleanup should not end at a diagnosis when a safe plan can be made.
 - For a request to compare two rows while seeing the whole table, use a single eligible recovered records table with `--active high --compare-column N`. Count the label column as 1. Choose the numeric metric from the request. Check the selected pair and the absolute difference.
 - If output says `held`, report why and skip the audit of a nonexistent file. Never invent a region key, weaken a check, change the source hash, or bypass the command through private functions. A failed explicit selection is a reason to re-examine the evidence.
 
 ## Verify and deliver
 
-Run the audit against the original and the unedited copy. Compare representative before and after slides visually when rendering is available. Review long labels, important numbers and nearby objects. For recovery, read the source map and verify each field's meaning. Separate layout-only edits, interactive changes, skipped areas and unsupported cases.
+Run the audit against the original and the unedited copy. If specific slides matter, run python scripts/evaluate.py input.pptx clean.pptx --expect-slides 1,2 with the actual target numbers. Exit 2 flags requested slides with unchanged XML. If a task concerns only one area of a changed slide, check that area separately. Compare representative before and after slides visually when rendering is available. Review long labels, important numbers and nearby objects. For recovery, read the source map and verify each field's meaning. Separate layout-only edits, interactive changes, skipped areas and unsupported cases.
 
 Provide the new PPTX and the editable intermediate when available. Explain that HTML areas require regenerating from the source to edit their underlying data. State what was tested in a browser and what was tested in PowerPoint. Office support varies. Do not change security settings or send private decks to external services. Keep manifests, copies and assets as private as their source.
