@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PPT Gardener · PowerPoint layout cleanup and interactive HTML</title>
-  <meta name="description" content="Clean up an existing PowerPoint with an AI agent. Try a year chart with notes, compare two rows in a table, or browse a photo gallery while keeping the rest of the slide editable.">
+  <meta name="description" content="Clean up an existing PowerPoint with an AI agent. Explore a chart, compare rows, browse a gallery or try a space station experiment made from a Prompt Box.">
   <link rel="canonical" href="https://pachypodium-brevicaule.github.io/ppt-gardener/">
   <link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/ppt-gardener/">
   <link rel="alternate" hreflang="ko" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pachypodium-brevicaule.github.io/ppt-gardener/">
   <meta property="og:title" content="PPT Gardener · PowerPoint layout cleanup and interactive HTML">
-  <meta property="og:description" content="Clean up an existing PowerPoint with an AI agent. Try a year chart with notes, compare two rows in a table, or browse a photo gallery while keeping the rest of the slide editable.">
+  <meta property="og:description" content="Clean up an existing PowerPoint with an AI agent. Explore a chart, compare rows, browse a gallery or try a space station experiment made from a Prompt Box.">
   <meta property="og:image" content="https://pachypodium-brevicaule.github.io/ppt-gardener/sales-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="leaf.svg">
@@ -30,7 +30,7 @@
 <main>
   <div class="intro">
     <h1>Clean up PowerPoint layouts and add interactive HTML.</h1>
-    <p>PPT Gardener is a Python CLI and AI agent skill. Add controls to a chart or table and keep the surrounding text editable.</p>
+    <p>PPT Gardener is a Python CLI and AI agent skill. Explore a chart, compare rows, or turn a request in a rectangle into an interactive experiment.</p>
   </div>
   <div class="viewer">
     <nav class="slides" aria-label="Examples">
@@ -47,12 +47,20 @@
         <img src="structured1.png" width="120" height="68" alt="">
         <span><strong>Trade show</strong><span>Browse photos</span></span>
       </a>
+      <a href="#request" id="link-request" aria-current="false">
+        <img src="request-preview.png" width="120" height="68" alt="">
+        <span><strong>Space station</strong><span>Prompt Box</span></span>
+      </a>
     </nav>
     <div class="toolbar">
-      <div class="steps" role="group" aria-label="Choose a stage">
+      <div class="steps" id="report-steps" role="group" aria-label="Choose a stage">
         <button data-step="rough" aria-pressed="false"><b>01</b> Original</button>
         <button data-step="structured" aria-pressed="false"><b>02</b> Layout</button>
         <button data-step="active" aria-pressed="true"><b>03</b> Interactive HTML</button>
+      </div>
+      <div class="steps" id="request-steps" role="group" aria-label="Choose a stage" hidden>
+        <button data-step="rough" aria-pressed="true"><b>01</b> Prompt Box</button>
+        <button data-step="active" aria-pressed="false"><b>02</b> Run experiment</button>
       </div>
       <output id="result" aria-live="polite"></output>
       <button id="expand" hidden aria-label="Full screen" title="Full screen">
@@ -95,25 +103,38 @@
           </div>
         </div>
       </section>
+      <section id="case-request" aria-label="Space station experiment" hidden>
+        <div class="sheet">
+          <div class="subject">Science  /  Force and motion</div>
+          <h2>How do you move inside a space station?</h2>
+          <div class="region">
+            <button class="still" id="prompt" aria-controls="request-frame">[Show how pushing off a wall moves you forward in a space station]</button>
+            <iframe title="Push off a wall in a space station" id="request-frame" src="push.html?lang=en"></iframe>
+          </div>
+          <p>Will you keep moving after your feet leave the wall?</p>
+        </div>
+      </section>
     </div>
   </div>
-  <p class="caption">Browser preview using fictional reports. HTML playback in PowerPoint depends on your Office version and organization policy.</p>
+  <p class="caption">Illustrative browser preview. HTML playback in PowerPoint depends on your Office version and organization policy.</p>
   <noscript>Enable JavaScript to explore the examples.</noscript>
 </main>
 <aside>
   <div>
     <h2>Using PPT Gardener on your slides</h2>
     <p>Use the Python CLI or give the skill to your AI agent. Start with a copy of your PPTX. An agent or a person first matches scattered photos and numbers to the source. Keep the editable layout for later changes.</p>
-    <p>The example PPTX contains the downtime table and AI-generated photos. The sales walkthrough illustrates a single-series chart with a note for each year. That example, the small-screen layout and the extra comparison summary are browser demos.</p>
+    <p>To try Prompt Box, draw a rectangle on a slide and write your request in square brackets. Ask your agent to fill that rectangle. The examples ZIP includes the original Korean lesson.</p>
+    <p>The table and gallery PPTX contains the downtime table and AI-generated photos. The sales walkthrough illustrates a single-series chart with a note for each year. That example, the small-screen layout and the extra comparison summary are browser demos.</p>
   </div>
   <div class="downloads">
     <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener#install">Install the tool or agent skill <span>↗</span></a>
-    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-example.pptx">Download example PPTX <span>↓</span></a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.2/ppt-gardener-examples.zip">Download examples ZIP <span>↓</span></a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-example.pptx">Table and gallery PPTX <span>↓</span></a>
     <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4">Download demo video · 32 s <span>↓</span></a>
   </div>
 </aside>
 <footer>
-  <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1</a>
+  <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.2">v0.1.0-beta.2</a>
   <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/issues/new">Report an issue</a>
   <span>Browser demo · No upload required</span>
 </footer>

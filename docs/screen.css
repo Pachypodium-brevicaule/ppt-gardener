@@ -4,13 +4,13 @@
   --green:#1b523f;
   --muted:#53625c;
   --line:#d2d8d4;
-  --canvas:#e8ebe9;
+  --canvas:#e9e9e9;
   --padding:clamp(18px,4.7vw,78px);
 }
 body {
   margin:0 auto;
   width:min(1200px,100% - var(--padding) * 2);
-  background:#fcfcfa;
+  background:#fff;
   color:var(--ink);
   font:16px/1.5 "Segoe UI",Arial,"Malgun Gothic",sans-serif;
 }
@@ -49,11 +49,11 @@ html:lang(ko) .intro p {max-width:100%}
 .slides h2 {display:flex;align-items:center}
 .slides a {
   display:flex;gap:14px;align-items:center;
-  padding:14px 4px 14px 0;
+  padding:9px 4px 9px 0;
   border-bottom:1px solid var(--line);
 }
 .slides img {
-  display:block;width:43%;height:auto;aspect-ratio:16/9;
+  display:block;width:40%;height:auto;aspect-ratio:16/9;
   outline:1px solid #cdd3d0;outline-offset:-1px;
 }
 .slides strong {display:block;font-size:16px;letter-spacing:-.022em;font-weight:600}
@@ -82,6 +82,15 @@ output:empty {display:none}
 .source {width:100%;display:block}
 .region {position:absolute;left:56px;top:155px;width:1168px;height:485px}
 iframe {border:0;display:block;width:100%;height:100%;background:white}
+/* Match the editable lesson slide and the 1120 × 448 Request rectangle. */
+#case-request .sheet {color:#102d3a;font-family:"Malgun Gothic","Segoe UI",sans-serif}
+#case-request :is(.subject,h2,p) {position:absolute;left:80px;display:flex;align-items:center}
+#case-request .subject {top:30px;height:32px;font-size:20px;color:#396461}
+#case-request h2 {top:64px;height:68px;font-size:45px;letter-spacing:0}
+#case-request .region {left:80px;top:158px;width:1120px;height:448px}
+#case-request p {top:630px;height:52px;font-size:25px;margin:0}
+#prompt {width:100%;height:100%;padding:0 4%;border:2px dashed #596a73;font-size:30px;color:#203f4c;text-wrap:balance}
+#prompt:hover {border-color:var(--green);color:var(--green);text-decoration:underline;text-underline-offset:.2em}
 #case-gallery .region {left:58px;top:151px;width:749px;height:484px}
 .stage[data-step=active] .still,.stage:not([data-step=active]) iframe,.narrow {display:none}
 #case-years .sheet {padding:22px 56px;color:#172d26;font-family:Arial,"Malgun Gothic",sans-serif}
@@ -122,7 +131,7 @@ footer span {margin-left:auto}
   body {width:min(822px,100% - 40px)}
   .intro {padding:24px 0}
   .viewer {display:flex;flex-direction:column;align-items:stretch}
-  .slides {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .slides {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .slides h2 {display:none}
   .slides a {gap:10px;padding-top:0}
   .slides img {width:40%}
@@ -145,7 +154,7 @@ footer span {margin-left:auto}
   .intro {padding:19px 0 15px}
   html:lang(ko) h1 {font-size:clamp(22px,5.8vw,29px)}
   .intro p {font-size:14px;line-height:1.52;margin-top:9px}
-  .slides {gap:0;border-bottom:1px solid var(--line)}
+  .slides {grid-template-columns:repeat(2,1fr);gap:0;border-bottom:1px solid var(--line)}
   .slides img,.slides strong {display:none}
   .slides a {display:block;text-align:center;padding:10px 0;border:0}
   .slides span span {font-size:15px;margin:0}
@@ -166,6 +175,12 @@ footer span {margin-left:auto}
   .sheet,#case-years .sheet {width:100%;height:auto;position:static;transform:none!important;padding:0}
   .sheet h2,.sheet>p,.sheet em,#case-compare .source {display:none}
   .region,#case-gallery .region {width:100%;position:static;height:426px}
+  #case-request :is(.subject,h2,p) {position:static;height:auto;padding:0 12px}
+  #case-request .subject {margin-top:12px;font-size:13px}
+  #case-request h2 {font-size:19px;margin:6px 0 14px;text-wrap:balance}
+  #case-request .region {width:100%;height:clamp(244px,52vw,320px)}
+  #case-request p {font-size:15px;margin:12px 0}
+  #prompt {font-size:17px}
   #case-gallery .region {height:auto;aspect-ratio:1.17}
   .stage:not([data-step=active]) #case-gallery .region,
   [data-step=active] #case-gallery .source {display:none}

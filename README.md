@@ -2,11 +2,11 @@
 
 **Clean up existing PowerPoint layouts and add interactive HTML only where it helps.** Public beta.
 
-PPT Gardener is a Python CLI and an AI agent skill for editing existing PPTX files. It rearranges objects while preserving the original palette. Where people need to compare rows, explore a chart or browse photos, it can embed HTML in that part of the slide. Surrounding titles and text stay editable.
+PPT Gardener is a Python CLI and an AI agent skill for editing existing PPTX files. It rearranges objects while preserving the original palette. Where people need to compare rows, explore a chart or browse photos, it can embed HTML in that part of the slide. Surrounding titles and text stay editable. To create something new, [describe it in a rectangle](https://pachypodium-brevicaule.github.io/ppt-gardener/#request) and ask the agent to fill that space.
 
-[Try the browser demo](https://pachypodium-brevicaule.github.io/ppt-gardener/) · [Install](#install) · [Download the beta](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-v0.1.0-beta.1.zip) · [English video · 32 s](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4) · [한국어](README.ko.md)
+[Try the browser demo](https://pachypodium-brevicaule.github.io/ppt-gardener/) · [Install](#install) · [Download the beta](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.2/ppt-gardener-v0.1.0-beta.2.zip) · [English video · 32 s](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4) · [한국어](README.ko.md)
 
-[![Browser demo showing the three stages, an annual sales chart with notes and the two other example slides.](media/walkthrough-en.png)](https://pachypodium-brevicaule.github.io/ppt-gardener/)
+[![Browser demo with a year chart, comparison table, gallery and a space station experiment.](media/walkthrough-en.png)](https://pachypodium-brevicaule.github.io/ppt-gardener/)
 
 > “Can you clean up this PowerPoint without changing the design? I want to click a year and see what happened.”
 
@@ -14,17 +14,18 @@ PPT Gardener is a Python CLI and an AI agent skill for editing existing PPTX fil
 | --- | --- | --- |
 | Annual sales | Match each note to its year on a single-series chart. | [Select a year](https://pachypodium-brevicaule.github.io/ppt-gardener/#years) to read its note while the full trend stays visible. |
 | Maintenance log | Turn numbers in prose into an editable table. | [Compare two rows](https://pachypodium-brevicaule.github.io/ppt-gardener/#compare) and see the difference without hiding the other rows. |
+| Science lesson | Mark the available space with a rectangle containing a request in brackets. | [Open an experiment](https://pachypodium-brevicaule.github.io/ppt-gardener/#request) and change the strength of an astronaut’s push off a wall. |
 | Trade show report | Align overlapping photos and leave room for the field notes. | [Browse a clickable gallery](https://pachypodium-brevicaule.github.io/ppt-gardener/#gallery) in the photo area. |
 
-Switch between **Original**, **Layout** and **Interactive HTML** in your browser. No installation or upload is required. The sales walkthrough illustrates the year-chart feature. The [example PPTX](examples/after.pptx) contains the table and gallery.
+Switch between **Original**, **Layout** and **Interactive HTML** in the report examples. In the science lesson, click the request box to try the finished experiment. No installation or upload is required. The sales walkthrough illustrates the year-chart feature. The [example PPTX](examples/after.pptx) contains the table and gallery.
 
-**[Public beta · v0.1.0-beta.1](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1)** — Start with a copy. HTML playback depends on your Office version and organization policy. The video uses a reconstructed PowerPoint window and browser captures of the actual HTML.
+**[Public beta · v0.1.0-beta.2](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.2)** — Start with a copy. HTML playback depends on your Office version and organization policy. The video uses a reconstructed PowerPoint window and browser captures of the actual HTML.
 
 ## Can an AI agent fill a blank part of my slide?
 
 Draw a rectangle and put a request like `[Show how astronauts move forward in a space station]` inside it. Ask the agent to fill that box. PPT Gardener reads the actual position, embeds a working HTML activity and keeps the surrounding PowerPoint objects editable.
 
-The `fill` command recognizes a wall-push experiment and a rocket game offline. For a different subject, the agent authors a new local component and tests it before placement. [Try the editable lessons and commands](examples/requests/README.md) or read the [agent workflow](ppt-gardener/references/prompt-boxes.md). Use the current source for this feature. The original beta.1 ZIP predates it.
+The `fill` command recognizes a wall-push experiment and a rocket game offline. For a different subject, the agent authors a new local component and tests it before placement. [Try the editable lessons and commands](examples/requests/README.md) or read the [agent workflow](ppt-gardener/references/prompt-boxes.md). [Download the Korean examples ZIP](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.2/ppt-gardener-examples.zip) for the input and output decks, rocket game and offline browser demo. [Watch the Korean walkthrough](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.2/ppt-gardener-cards-ko.mp4) (32 seconds).
 
 ## How do I clean up a PowerPoint and keep the original design?
 
@@ -42,7 +43,7 @@ Download the [comparison table](https://github.com/Pachypodium-brevicaule/ppt-ga
 
 PPT Gardener is a local Python tool and an agent skill. You can run the examples without an AI service. For a new, unstructured slide, an agent or a person must identify which source objects and values belong together.
 
-1. Extract the [beta ZIP](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-v0.1.0-beta.1.zip) or clone this repository. Open a terminal in the folder containing this README.
+1. Extract the [beta ZIP](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.2/ppt-gardener-v0.1.0-beta.2.zip) or clone this repository. Open a terminal in the folder containing this README.
 2. Use Python 3.10 or newer, preferably in a virtual environment.
 
 ```sh
@@ -50,7 +51,7 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium
 ```
 
-For an agent, open this folder and point it to [SKILL.md](ppt-gardener/SKILL.md). For a standalone installation, unpack the [skill ZIP](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-skill-v0.1.0-beta.1.zip) in your agent's skills directory so it contains `ppt-gardener/SKILL.md`. That archive includes the HTML converter. Install the dependencies in the Python environment your agent uses.
+For an agent, open this folder and point it to [SKILL.md](ppt-gardener/SKILL.md). For a standalone installation, unpack the [skill ZIP](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.2/ppt-gardener-skill-v0.1.0-beta.2.zip) in your agent's skills directory so it contains `ppt-gardener/SKILL.md`. That archive includes the HTML converter. Install the dependencies in the Python environment your agent uses.
 
 > $ppt-gardener Clean up this PPT. Keep the original colors. Arrange the photos, keep the report text editable, and let me compare the downtime of any two machines.
 
@@ -89,7 +90,7 @@ Use `--style auto` to follow the deck's palette. Supported structures include ph
 
 ## Did it fix the slide I asked about?
 
-A successful package audit can still leave a problem slide untouched. The [evaluator](ppt-gardener/scripts/evaluate.py) in the [main checkout](https://github.com/Pachypodium-brevicaule/ppt-gardener/archive/refs/heads/main.zip) reports changes by slide. The original beta.1 release ZIP predates this command.
+A successful package audit can still leave a problem slide untouched. The [evaluator](ppt-gardener/scripts/evaluate.py) in the [main checkout](https://github.com/Pachypodium-brevicaule/ppt-gardener/archive/refs/heads/main.zip) reports changes by slide. Beta 2 includes it in both the full and skill ZIPs.
 
 ```sh
 python ppt-gardener/scripts/evaluate.py examples/before.pptx examples/after.pptx --expect-slides 1,2

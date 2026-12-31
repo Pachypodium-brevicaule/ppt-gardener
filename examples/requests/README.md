@@ -1,6 +1,6 @@
 # Fill a rectangle with interactive HTML
 
-These two Korean teaching slides illustrate the new `fill` workflow. The original beta.1 ZIP predates it. Use a checkout that includes `ppt-gardener/scripts/prompt_boxes.py`, install the repo requirements and Playwright Chromium, then run from the repository root. The command creates new files and refuses to overwrite old ones.
+These two Korean teaching slides illustrate the new `fill` workflow. [Try the space station example](https://pachypodium-brevicaule.github.io/ppt-gardener/#request) in your browser or [download the examples](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.2/ppt-gardener-examples.zip). For the commands below, install the requirements and Playwright Chromium from the full beta.2 source package, then run from the repository root. The command creates new files and refuses to overwrite old ones.
 
 ## A built-in motion experiment
 

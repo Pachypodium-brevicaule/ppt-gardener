@@ -6,6 +6,12 @@ const slides = [...document.querySelectorAll('.slides a')]
 const language = document.querySelector('#language')
 const base = language.getAttribute('href')
 const hints = {
+  request: {
+    rough: t('Select the bracketed request to see the experiment in the same rectangle.',
+      '대괄호 안의 요청을 눌러 보세요. 같은 자리에 실험이 나타납니다.'),
+    active: t('Choose a force and press Push off. Watch the speed after the astronaut leaves the wall.',
+      '미는 힘을 고르고 ‘벽 밀기’를 누르세요. 발이 벽에서 떨어진 뒤의 속력을 관찰해 보세요.')
+  },
   years: {
     rough: t('The chart shows six years of sales. Its notes are packed into one paragraph.',
       '매출 차트 옆에 6년치 설명이 한 문단으로 붙어 있습니다.'),
@@ -43,6 +49,11 @@ for (const page of viewer.querySelectorAll('section')) resize.observe(page)
 function show(step) {
   const selected = slides.find(a => a.hash === location.hash) || slides[0]
   const id = selected.hash.slice(1)
+  const request = id === 'request'
+  document.getElementById('request-steps').hidden = !request
+  document.getElementById('report-steps').hidden = request
+  if (!step) step = request ? 'rough' : viewer.dataset.reportStep || 'active'
+  if (!request) viewer.dataset.reportStep = step
   viewer.dataset.step = step
   for (const link of slides) {
     link.setAttribute('aria-current', String(link === selected))
@@ -55,7 +66,7 @@ function show(step) {
     }
   }
   for (const button of steps) button.setAttribute('aria-pressed', String(button.dataset.step === step))
-  document.getElementById('tip').textContent = step === 'active' ? t('Try it', '직접 해보기') : t('On this slide', '슬라이드 설명')
+  document.getElementById('tip').textContent = request || step === 'active' ? t('Try it', '직접 해보기') : t('On this slide', '슬라이드 설명')
   document.getElementById('hint').textContent = hints[id][step]
   document.getElementById('result').hidden = id !== 'compare' || step !== 'active'
   language.href = base + selected.hash
@@ -63,8 +74,12 @@ function show(step) {
 }
 
 for (const button of steps) button.addEventListener('click', () => show(button.dataset.step))
-window.addEventListener('hashchange', () => show(viewer.dataset.step))
-show('active')
+document.getElementById('prompt').addEventListener('click', event => {
+  show('active')
+  if (!event.detail) document.getElementById('request-frame').contentDocument?.getElementById('push')?.focus({preventScroll:true})
+})
+window.addEventListener('hashchange', () => show())
+show()
 
 const full = document.getElementById('expand')
 full.hidden = !document.fullscreenEnabled
