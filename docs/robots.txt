@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pachypodium-brevicaule.github.io/ppt-gardener/sitemap.xml

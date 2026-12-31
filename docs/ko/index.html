@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT 깔끔하게 정리하기 · 사진 정렬과 표 비교 | PPT Gardener</title><meta name="description" content="기존 파워포인트 보고서에서 겹친 사진을 정렬하고 줄글을 편집 가능한 표로 바꿉니다. HTML 사진 갤러리와 설비별 정지 시간 비교를 설치 없이 체험하세요.">
+<link rel="canonical" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
+<link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/ppt-gardener/"><link rel="alternate" hreflang="ko" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
+<meta property="og:title" content="PPT 깔끔하게 정리하기 · 사진 정렬과 표 비교 | PPT Gardener"><meta property="og:description" content="기존 파워포인트 보고서에서 겹친 사진을 정렬하고 줄글을 편집 가능한 표로 바꿉니다. HTML 사진 갤러리와 설비별 정지 시간 비교를 설치 없이 체험하세요.">
+<meta property="og:image" content="https://pachypodium-brevicaule.github.io/ppt-gardener/structured1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../leaf.svg"><link rel="stylesheet" href="../screen.css">
+<script defer src="../try.js"></script></head>
+<body><header><a class="logo" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/"><img src="../leaf.svg" alt="" width="28" height="28">PPT Gardener <small>Beta</small></a>
+<nav><a lang="en" href="../">English</a><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener">GitHub ↗</a></nav></header>
+<main>
+<div class="switch"><a id="link-gallery" href="#gallery" aria-current="true">사진 갤러리</a><a id="link-compare" href="#compare">표 비교</a></div>
+<section id="gallery">
+<div class="lead"><h1>겹친 사진 9장을 한&nbsp;장씩 넘겨보세요.</h1>
+<p>썸네일을 누르거나 화살표로 넘겨보세요. 사진 영역만 바뀌고 제목과 본문은 PowerPoint에서 계속 편집할 수 있습니다.</p></div>
+
+<div class="show">
+<div class="stage"><div class="paper" hidden><img alt="갤러리" src="../rough1.png"></div>
+<iframe src="../gallery.html" title="갤러리" id="gallery-frame"></iframe></div>
+<div class="steps" role="group" aria-label="단계 선택">
+<button data-step="rough" aria-pressed="false"><b>01</b> 원본</button>
+<button data-step="structured" aria-pressed="false"><b>02</b> 정렬</button>
+<button data-step="active" aria-pressed="true"><b>03</b> HTML</button>
+</div></div></section>
+<section id="compare" hidden><div class="lead"><h2>어느 설비가 더 오래 멈췄을까요?</h2>
+<p>Mill과 Vision system 두 행을 눌러보세요. 어느 칸을 눌러도 총 정지 시간(분)을 비교합니다. 세 번째 선택은 첫 번째 설비를 대체합니다.</p>
+<output id="result" aria-live="polite"></output></div>
+<div class="show">
+<div class="stage"><div class="paper" hidden><img alt="비교표" src="../rough2.png"></div>
+<iframe src="../compare.html" title="비교표" id="compare-frame"></iframe></div>
+<div class="steps" role="group" aria-label="단계 선택">
+<button data-step="rough" aria-pressed="false"><b>01</b> 원본</button>
+<button data-step="structured" aria-pressed="false"><b>02</b> 정렬</button>
+<button data-step="active" aria-pressed="true"><b>03</b> HTML</button>
+</div></div></section>
+</main>
+<aside><div><h2>기존 PPT 깔끔하게 정리하기</h2>
+<p>PPT Gardener는 파워포인트 정리를 위한 Python 도구이자 AI 에이전트 스킬입니다. 에이전트나 사람이 원본 사진과 숫자의 위치를 지정하면 편집 가능한 PPTX를 만들고 필요한 부분만 HTML로 전환합니다.</p>
+<p>브라우저 체험에는 가상 기록과 AI 생성 사진을 사용했습니다. 비교 해설과 모바일 배치는 이 페이지에서만 제공합니다. 실제 PowerPoint 재생은 사용 환경에서 확인해 주세요.</p></div>
+<div class="downloads"><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-example.pptx">예시 PPTX 받기 ↓</a>
+<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/blob/main/README.ko.md">설치 방법 ↗</a>
+<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-ko.mp4">32초 소개 영상 ↓</a>
+<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1 ↗</a></div></aside>
+<footer><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/issues/new">문제 제보</a><span>파일 업로드 없이 체험할 수 있습니다.</span></footer>
+</body></html>
