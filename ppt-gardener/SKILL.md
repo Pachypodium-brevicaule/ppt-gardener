@@ -1,6 +1,6 @@
 ---
 name: ppt-gardener
-description: "PowerPoint cleanup for existing PPTX reports. Clean up slide layouts while keeping the original design. Use when asked to tidy slides, fix overlapping photos, align layouts, turn numeric notes into an editable table, compare rows, or embed an HTML gallery, chart or other interactive content in part of a slide. Use for 'Can you clean up this PowerPoint?', '이 PPT 좀 깔끔하게 정리해줘', 'PPT 사진 정렬', '파워포인트 표 비교, PPT에 HTML 넣기' and requests for recommendations only. Preserve the original palette and the surrounding editable objects. Skip new decks and unrelated file conversions."
+description: "PowerPoint cleanup for existing PPTX reports. Clean up slide layouts and add interactive HTML only in selected regions. Use when asked to rearrange objects, tidy slides, turn numeric notes into an editable table, compare rows, show notes by year on a chart, switch column groups or sections, fix overlapping photos, or embed a clickable gallery. Use for 'Can you clean up this PowerPoint?', '이 PPT 좀 깔끔하게 정리해줘', 'PPT 사진 정렬', '파워포인트 표 비교', '연도별 차트 설명', 'PPT에 HTML 넣기' and requests for recommendations only. Preserve the original palette and the surrounding editable objects. Skip new decks and unrelated file conversions."
 ---
 
 # PPT Gardener · Beta

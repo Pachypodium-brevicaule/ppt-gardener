@@ -1,26 +1,36 @@
-# PPT Gardener · AI로 기존 PPT 깔끔하게 정리하기
+# PPT Gardener
 
-**레이아웃 정리부터 HTML 도입까지** · 공개 베타
+**기존 PPT의 레이아웃을 정리하고, 필요한 부분에만 HTML로 기능을 더합니다.** 공개 베타
 
-> “이 PPT 좀 깔끔하게 정리해 줘. 원래 색과 디자인은 살리고 싶어.”
+파워포인트 보고서를 다듬는 Python 도구이자 AI 에이전트 스킬입니다. 원래 색상과 구성을 살리고 주변 개체까지 옮겨 공간을 확보합니다. 배치만 고쳐도 읽기 좋은 곳은 그대로 편집할 수 있게 둡니다. 발표 중에 직접 비교하거나 넘겨 볼 부분에만 HTML 개체를 넣습니다.
 
-기존 파워포인트 보고서를 정리하는 Python 도구이자 AI 에이전트 스킬입니다. 겹친 사진은 격자로 정렬하고, 숫자가 섞인 줄글은 편집 가능한 표로 정리합니다. 발표 중에 사진을 넘기거나 두 행을 비교할 때 필요한 부분만 HTML로 바꿉니다. 흩어진 사진과 메모는 에이전트나 사람이 원본 개체와 값을 먼저 연결해야 합니다.
+[브라우저에서 체험하기](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/) · [설치와 실행](#설치와-실행) · [베타 다운로드](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-v0.1.0-beta.1.zip) · [한국어 32초 영상](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-ko.mp4) · [English](README.md)
 
-**[사진 9장 넘겨보기](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/) · [설비 두 대 비교하기](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#compare)**
+[![기존 PPT의 원본, 배치 정리, HTML 적용 단계를 오가는 체험 화면. 연도별 차트 설명과 표 비교, 사진 넘기기를 선택할 수 있습니다.](media/walkthrough-ko.png)](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/)
 
-설치하거나 PPT를 올리지 않고 원본, 정렬, HTML 세 단계를 직접 비교할 수 있습니다.
+> “이 PPT 좀 깔끔하게 정리해 줘. 원래 디자인은 살리고, 차트에서 연도를 누르면 그해 설명을 볼 수 있으면 좋겠어.”
 
-[English](README.md) · [베타 다운로드](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-v0.1.0-beta.1.zip) · [한국어 18초 영상](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-short-ko.mp4) · [한국어 32초 영상](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-ko.mp4)
+| 기존 슬라이드 | 배치 정리 | HTML로 더하는 기능 |
+| --- | --- | --- |
+| 연간 매출 보고서 | 단일 계열 차트와 설명을 연도별로 맞춥니다. | [막대를 누르면](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#years) 전체 추이는 그대로 두고 그해의 설명만 보여 줍니다. |
+| 설비 정지 이력 | 줄글 속 수치를 편집 가능한 표로 정리합니다. | [두 행을 고르면](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#compare) 모든 행을 보여 주면서 정지 시간 차이를 계산합니다. |
+| 전시회 참관 보고서 | 겹친 사진을 정렬하고 메모를 읽을 공간을 확보합니다. | [사진만 한 장씩 넘깁니다.](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#gallery) 제목과 메모는 PPT에서 계속 편집할 수 있습니다. |
 
-**v0.1.0-beta.1**은 공개 테스트 버전입니다. 사본에서 먼저 확인하세요. 영상은 PowerPoint 편집 화면을 재구성하고 실제 HTML을 브라우저에서 조작한 결과를 연결했습니다. Office 버전과 조직 정책에 따라 실행이 제한될 수 있습니다.
+설치나 업로드 없이 **원본 → 배치 정리 → HTML 적용**을 직접 비교할 수 있습니다. 매출 차트는 웹 체험용 예시입니다. 내려받는 [예시 PPTX](examples/after.pptx)에는 설비 이력표와 전시회 사진이 들어 있습니다.
+
+**[공개 베타 · v0.1.0-beta.1](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1)**에서는 사본으로 먼저 확인해 주세요. Office 버전과 조직 정책에 따라 HTML 재생이 제한될 수 있습니다. 영상은 PowerPoint 편집 화면을 재구성하고 브라우저에서 실제 HTML을 조작한 장면을 담았습니다.
 
 ## PPT에 HTML을 넣으면 무엇이 달라지나요?
+
+넓은 표는 기준 열을 남겨 두고 나머지 열을 묶어 바꿔 볼 수 있습니다. 긴 본문도 내용이 독립적이면 항목을 골라 읽을 수 있습니다. 연결선이 있는 도식이나 한 번에 비교해야 하는 내용은 함께 보이도록 유지합니다. 연도별 설명은 단일 계열 차트의 각 연도에 대응하는 메모가 있어야 합니다.
+
+아래는 표 비교와 [사진 갤러리 18초 영상](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-short-ko.mp4)에 사용한 예시 자료입니다.
 
 [영문 원본](examples/before.pptx) → [편집 가능한 정렬본](examples/after.assets/structured.pptx) → [HTML 적용본](examples/after.pptx)
 
 [사진 갤러리](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/gallery.html)와 [비교표](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/comparison.html)를 내려받아 브라우저에서 직접 눌러볼 수 있습니다. 비교표에서 **Mill**과 **Vision system**을 선택하면 설비 7대를 한 화면에 유지한 채 정지 시간 차이 29분을 보여 줍니다. 이 예시는 어느 칸을 눌러도 **총 정지 시간**을 기준으로 두 행을 비교합니다. 세 번째 행을 고르면 처음 고른 행이 빠집니다.
 
-![두 행을 고른 상태의 비교표](media/compare.png)
+[두 행을 고른 상태의 비교표 보기](media/compare.png)
 
 ## 설치와 실행
 
@@ -37,7 +47,7 @@ python ppt-gardener/scripts/audit.py examples/before.pptx demo-result.pptx
 
 > $ppt-gardener 이 PPT 좀 깔끔하게 정리해 줘. 원래 색과 설명은 살리고, 겹친 사진은 넘겨 보게 해 줘. 설비별 정지 시간은 표에서 두 행을 골라 비교하고 싶어.
 
-## 내 PPT의 사진이 겹치거나 줄글이 빽빽하다면
+## 내 PPT에서 배치와 HTML 적용 범위 정하기
 
 먼저 `inspect` 결과에서 `recovery_candidates`를 확인하세요. 다른 구조가 먼저 감지되면 복원 후보가 나타나지 않을 수도 있습니다. 사진 후보 `photos`를 복원 계획에 쓸 때는 `gallery`로 지정합니다. 숫자 메모 `numeric_notes`는 원문을 보고 `records` 또는 `matrix`로 연결합니다. [원본별 계획 작성 예시](ppt-gardener/references/recovery.ko.md)를 참고하세요.
 

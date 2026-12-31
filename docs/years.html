@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Annual sales (KRW billion)</title>
+<style>
+:root {
+  --ink:#172d26;
+  --accent:#17523e;
+  --slate:#43564f;
+  --line:#c5d1cb;
+  --paper:#fff;
+}
+* {box-sizing:border-box; margin:0; min-width:0}
+body {
+  background:var(--paper);
+  color:var(--ink);
+  font:clamp(15px,1.7vw,21px)/1.46 "Segoe UI",Arial,"Malgun Gothic",sans-serif;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+main {
+  display:grid;
+  min-height:100vh;
+  grid-template-columns:55fr 42fr;
+  gap:3vw;
+}
+#chart::before {
+  content:attr(aria-label);
+  position:absolute;
+  top:6px;
+  left:2vw;
+  font-size:.92em;
+  color:var(--slate);
+}
+#chart {
+  position:relative;
+  display:flex;
+  padding:calc(5vh + 1.85em) 1vw 4vh;
+}
+button {
+  flex:1;
+  display:grid;
+  grid-template-rows:minmax(80px,1fr) 2.4em;
+  background:transparent;
+  padding:0;
+  border:0;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+button:focus-visible {outline:2px solid var(--ink); outline-offset:1px}
+.plot {position:relative; width:100%; border-bottom:1px solid var(--line)}
+.bar {
+  position:absolute;
+  left:19%;
+  width:62%;
+  height:var(--height);
+  bottom:0;
+  background:#81988e;
+}
+.amount {
+  position:absolute;
+  left:0;
+  width:100%;
+  bottom:var(--height);
+  padding-bottom:.25em;
+  font-weight:700;
+}
+.tick {place-self:center; color:var(--slate); font-size:.93em; padding:.1em .4em}
+button[aria-pressed=true] .bar {background:var(--accent)}
+button[aria-pressed=true] .amount {color:var(--accent)}
+button[aria-pressed=true] .tick {background:var(--accent); color:var(--paper); font-weight:700}
+@media (hover:hover) {
+  button[aria-pressed=false]:hover .bar {background:#52685f}
+}
+article {
+  padding:clamp(18px,3vw,42px);
+  border-left:1px solid var(--line);
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+#year, #change {font-weight:650; color:var(--accent)}
+#year {display:block}
+#metric {font-weight:700; font-size:1.2em; line-height:1.15; letter-spacing:-.02em}
+#value {font-size:2.35em; letter-spacing:-.045em}
+#change {font-size:.94em; margin-top:.3em}
+#change:empty {display:none}
+h2 {
+  border-top:1px solid var(--line);
+  padding-top:.86em;
+  margin:1em 0 .44em;
+  font-size:1.25em;
+  letter-spacing:-.035em;
+  line-height:1.25;
+}
+p {color:var(--slate); text-wrap:pretty}
+@media (max-width:660px) {
+  body {font-size:clamp(14px,3.8vw,17px)}
+  main {grid-template-columns:1fr; grid-template-rows:46vh 1fr; gap:2vh}
+  #chart {padding:calc(2.4em + 1vh) 2vw 0}
+  button {font-size:clamp(13px,4.6vw,17px)}
+  article {padding:12px clamp(12px,4vw,24px); border-left:0; border-top:1px solid var(--line)}
+  #year {display:inline-block; margin-right:1em}
+  #metric {font-size:1em; white-space:nowrap}
+  #value {font-size:1.8em}
+  #change {margin-top:0}
+  h2 {padding-top:.58em; margin:.58em 0 .25em; font-size:1.16em}
+}
+</style>
+</head>
+<body>
+<main>
+  <div id="chart" role="group"></div>
+  <article aria-live="polite" aria-atomic="true">
+    <div>
+      <strong id="year"></strong>
+      <span id="metric"><span id="currency"></span><b id="value"></b> <span id="unit"></span></span>
+    </div>
+    <div id="change"></div>
+    <h2 id="heading"></h2>
+    <p id="detail"></p>
+  </article>
+</main>
+<div hidden>
+<script type="application/json" id="seed">
+{
+  "en": {
+    "title": "Annual sales",
+    "unit": "KRW billion",
+    "initial": 5,
+    "changes": ["", "+KRW 2.4 billion (+20%)", "+KRW 2.4 billion (+16.7%)", "+KRW 3 billion (+17.9%)", "+KRW 4.2 billion (+21.2%)", "+KRW 6 billion (+25%)"],
+    "items": [
+      {"year":"2021","value":120,"heading":"First robot deliveries","detail":"Three electronics plants in Korea bought assembly robots. The price included on-site installation and testing."},
+      {"year":"2022","value":144,"heading":"Repeat orders","detail":"Two of our first customers added production lines. Both ordered more robots with the same specifications."},
+      {"year":"2023","value":168,"heading":"Inspection cameras launch","detail":"We introduced a camera that checks the orientation of parts after assembly. Five existing customers bought the cameras."},
+      {"year":"2024","value":198,"heading":"More service contracts","detail":"Customers signed annual service contracts as their warranties expired. Sales of inspections and replacement parts grew."},
+      {"year":"2025","value":240,"heading":"First overseas delivery","detail":"We supplied automation equipment to a Korean customer’s plant in Vietnam. Our team installed the equipment and trained local operators."},
+      {"year":"2026","value":300,"heading":"More overseas deliveries","detail":"Deliveries to two more overseas plants added KRW 4.2 billion in sales. Domestic equipment and service sales rose by KRW 1.8 billion."}
+    ]
+  },
+  "ko": {
+    "title": "연간 매출",
+    "unit": "억 원",
+    "initial": 5,
+    "changes": ["", "전년 대비 +24억 원 (+20%)", "전년 대비 +24억 원 (+16.7%)", "전년 대비 +30억 원 (+17.9%)", "전년 대비 +42억 원 (+21.2%)", "전년 대비 +60억 원 (+25%)"],
+    "items": [
+      {"year":"2021","value":120,"heading":"조립 로봇 첫 납품","detail":"국내 전자부품 공장 세 곳에 조립 로봇을 공급했습니다. 납품가에 현장 설치와 시운전 비용을 포함했습니다."},
+      {"year":"2022","value":144,"heading":"기존 고객의 추가 주문","detail":"첫해에 장비를 도입한 공장 두 곳이 생산 라인을 늘렸습니다. 두 공장에 같은 사양의 로봇을 추가로 납품했습니다."},
+      {"year":"2023","value":168,"heading":"검사 장비 판매 시작","detail":"조립 후 부품의 방향을 확인하는 카메라를 출시했습니다. 기존 고객 다섯 곳이 검사 장비를 구매했습니다."},
+      {"year":"2024","value":198,"heading":"유지보수 계약 확대","detail":"보증 기간이 끝난 장비를 대상으로 연간 정비 계약을 맺었습니다. 이후 점검과 부품 교체 매출이 늘었습니다."},
+      {"year":"2025","value":240,"heading":"해외 공장 첫 공급","detail":"국내 고객사의 베트남 공장에 자동화 장비를 납품했습니다. 현지 설치와 작업자 교육도 함께 진행했습니다."},
+      {"year":"2026","value":300,"heading":"해외 공장 추가 납품","detail":"해외 공장 두 곳에 장비를 더 공급해 매출이 42억 원 늘었습니다. 국내 장비와 정비 매출도 18억 원 증가했습니다."}
+    ]
+  }
+}
+</script>
+</div>
+<script>
+// Adapted from PPT Gardener's years template for the bilingual browser demo.
+(() => {
+  function start() {
+    const get = id => document.getElementById(id);
+    const chart = get('chart');
+    if (!chart || chart.dataset.started) return;
+    chart.dataset.started = '1';
+    const lang = new URLSearchParams(location.search).get('lang') === 'ko' ? 'ko' : 'en';
+    const ko = lang === 'ko';
+    const data = JSON.parse(get('seed').textContent)[lang];
+    const items = data.items;
+    const high = Math.max(...items.map(item => item.value));
+    document.documentElement.lang = lang;
+    document.title = data.title + ' (' + data.unit + ')';
+    chart.setAttribute('aria-label', document.title);
+    get('currency').textContent = ko ? '' : 'KRW ';
+    get('unit').textContent = ko ? data.unit : 'billion';
+    let active = data.initial;
+
+    const buttons = items.map(({year, value}, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.index = index;
+      button.setAttribute('aria-label', ko ? year + '년 ' + value + '억 원' : year + ', KRW ' + value / 10 + ' billion');
+      button.style.setProperty('--height', value / high * 100 + '%');
+      button.onclick = () => select(index);
+      const plot = document.createElement('span');
+      plot.className = 'plot';
+      button.append(plot);
+      for (const name of ['bar', 'amount', 'tick']) {
+        const node = document.createElement('span');
+        node.className = name;
+        if (name === 'amount') node.textContent = ko ? value : value / 10;
+        if (name === 'tick') node.textContent = year;
+        (name === 'tick' ? button : plot).append(node);
+      }
+      chart.append(button);
+      return button;
+    });
+
+    function select(index) {
+      active = (index + buttons.length) % buttons.length;
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === active));
+        button.tabIndex = i === active ? 0 : -1;
+      });
+      const item = items[active];
+      get('year').textContent = item.year + (ko ? '년' : '');
+      get('value').textContent = ko ? item.value : item.value / 10;
+      get('change').textContent = data.changes[active];
+      get('heading').textContent = item.heading;
+      get('detail').textContent = item.detail;
+      document.body.dataset.active = active;
+    }
+    chart.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      const target = {ArrowLeft:active-1, ArrowUp:active-1, ArrowRight:active+1,
+        ArrowDown:active+1, Home:0, End:buttons.length-1}[event.key];
+      if (typeof target !== 'number') return;
+      event.preventDefault();
+      select(target);
+      buttons[active].focus({preventScroll:true});
+    });
+    select(active);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
+</script>
+</body>
+</html>

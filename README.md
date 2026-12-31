@@ -1,31 +1,36 @@
-# PPT Gardener · AI PowerPoint cleanup for existing slides
+# PPT Gardener
 
-**From layout cleanup to interactive HTML in PowerPoint.** Public beta.
+**Clean up existing PowerPoint layouts and add interactive HTML only where it helps.** Public beta.
 
-> “Can you clean up this PowerPoint without changing the design?”
+PPT Gardener is a Python CLI and an AI agent skill for editing existing PPTX files. It rearranges objects while preserving the original palette. Where people need to compare rows, explore a chart or browse photos, it can embed HTML in that part of the slide. Surrounding titles and text stay editable.
 
-PPT Gardener is a Python CLI and an AI agent skill for editing an existing PPTX. Fix overlapping photos, turn notes into an editable table, or embed a **clickable gallery** and compare two rows without leaving the slide. Surrounding titles and text stay editable. For scattered photos and numbers in prose, an agent or a person maps the source objects first.
+[Try the browser demo](https://pachypodium-brevicaule.github.io/ppt-gardener/) · [Install](#install) · [Download the beta](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-v0.1.0-beta.1.zip) · [English video · 32 s](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4) · [한국어](README.ko.md)
 
-**[Try the photo gallery](https://pachypodium-brevicaule.github.io/ppt-gardener/) · [Compare two rows](https://pachypodium-brevicaule.github.io/ppt-gardener/#compare)** · [한국어로 체험하기](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/)
+[![Browser demo showing the three stages, an annual sales chart with notes and the two other example slides.](media/walkthrough-en.png)](https://pachypodium-brevicaule.github.io/ppt-gardener/)
 
-No installation or file upload. Switch between **Original**, **Layout** and **Interactive** in either example.
+> “Can you clean up this PowerPoint without changing the design? I want to click a year and see what happened.”
 
-[Download the beta](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-v0.1.0-beta.1.zip) · [English demo · 32 s](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4) · [Release notes](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1) · [한국어](README.ko.md)
+| Existing slide | Layout cleanup | Interactive HTML |
+| --- | --- | --- |
+| Annual sales | Match each note to its year on a single-series chart. | [Select a year](https://pachypodium-brevicaule.github.io/ppt-gardener/#years) to read its note while the full trend stays visible. |
+| Maintenance log | Turn numbers in prose into an editable table. | [Compare two rows](https://pachypodium-brevicaule.github.io/ppt-gardener/#compare) and see the difference without hiding the other rows. |
+| Trade show report | Align overlapping photos and leave room for the field notes. | [Browse a clickable gallery](https://pachypodium-brevicaule.github.io/ppt-gardener/#gallery) in the photo area. |
 
-[![Nine overlapping photos move into a grid, then become a gallery within the original slide. Click to download the English video.](media/gallery.gif)](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-short-en.mp4)
+Switch between **Original**, **Layout** and **Interactive HTML** in your browser. No installation or upload is required. The sales walkthrough illustrates the year-chart feature. The [example PPTX](examples/after.pptx) contains the table and gallery.
 
-**Public beta · v0.1.0-beta.1** — Try a copy of a deck first. Office playback depends on the version and organization policy. The demo uses an illustrated PowerPoint window with real HTML states captured in a browser.
+**[Public beta · v0.1.0-beta.1](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1)** — Start with a copy. HTML playback depends on your Office version and organization policy. The video uses a reconstructed PowerPoint window and browser captures of the actual HTML.
 
 ## How do I clean up a PowerPoint and keep the original design?
 
-- [Original PowerPoint](examples/before.pptx) → [Editable layout](examples/after.assets/structured.pptx) → [Interactive PowerPoint](examples/after.pptx)
-- [Photo gallery](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/gallery.html) · [Comparison table](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/comparison.html) — Download either HTML file and open it in a browser. No Python or Office installation is needed for these two examples.
+[Original PowerPoint](examples/before.pptx) → [Editable layout](examples/after.assets/structured.pptx) → [Interactive PowerPoint](examples/after.pptx)
 
-**Slide 1** starts with nine overlapping exhibition photos. After alignment, only the photo area becomes a gallery. Choose a thumbnail or use the arrows. The text beside it stays in place.
+**How do I compare rows in PowerPoint?** Slide 2 starts with maintenance notes. An agent maps 28 values to the source. In the [interactive table](https://pachypodium-brevicaule.github.io/ppt-gardener/#compare), select **Mill** and **Vision system**. All seven rows remain visible. The difference in total downtime is **29 minutes** (115 − 86). Clicking any cell selects its row. A third selection replaces the oldest one.
 
-**How do I compare rows in PowerPoint?** Slide 2 starts with maintenance notes. The agent maps 28 values into an editable table. In the interactive copy, select **Mill** and **Vision system**. All seven rows remain visible. The table shows a **29-minute difference** between 86 and 115 minutes of total downtime. Clicking any cell selects its row. The metric stays on **Downtime**, even when you click a cell in **Longest stop**. A third selection replaces the oldest one.
+[View the selected rows and the 29-minute difference](media/compare.png)
 
-![All seven machines remain visible when the mill and vision system are selected.](media/compare.png)
+**How do I fix overlapping photos?** Slide 1 starts with nine exhibition photos. After alignment, only the photo area becomes a gallery. Choose a thumbnail or use the arrows. The text beside it stays in place. [Watch the 18-second preview](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-short-en.mp4).
+
+Download the [comparison table](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/comparison.html) or [photo gallery](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/gallery.html) to try the standalone HTML files in your browser.
 
 ## Install
 
@@ -88,9 +93,9 @@ For your own deck, substitute the original and generated PPTX and list the reque
 
 ## When should I embed HTML in PowerPoint?
 
-Use a photo gallery when the audience needs to see one picture at a time, or an interactive table when people choose the comparison during a meeting. For a single fixed conclusion, keep a plain table with one clear sentence. To embed a local HTML file you have already built, see [Office Interactive HTML](https://github.com/Pachypodium-brevicaule/office-interactive-html).
+Keep a fixed conclusion or a diagram with linked labels visible. Use a year chart when people ask what changed in a specific year. Use grouped columns to keep reference values in view while switching periods. For independent passages, readers can choose a section. A photo gallery works when people need one picture at a time. To embed a local HTML file you have already built, see [Office Interactive HTML](https://github.com/Pachypodium-brevicaule/office-interactive-html).
 
-**한국어** · [이 PPT 좀 깔끔하게 정리해 줘](README.ko.md) · [PPT 사진 정렬과 HTML 갤러리](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/) · [파워포인트 표 비교](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#compare)
+**한국어** · [이 PPT 좀 깔끔하게 정리해 줘](README.ko.md) · [연도별 차트 설명](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#years) · [PPT 사진 정렬과 HTML 갤러리](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#gallery) · [파워포인트 표 비교](https://pachypodium-brevicaule.github.io/ppt-gardener/ko/#compare)
 
 ## What the beta checks
 

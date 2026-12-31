@@ -1,4 +1,4 @@
 interface:
   display_name: "PPT Gardener (Beta)"
-  short_description: "Clean up a PowerPoint layout and make selected regions interactive"
+  short_description: "Clean up PowerPoint layouts and add HTML where it helps"
   default_prompt: "$ppt-gardener Clean up this PowerPoint. Preserve the original style, keep the key comparisons visible, and make only useful details interactive."

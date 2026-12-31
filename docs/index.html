@@ -1,49 +1,121 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clean up PowerPoint slides with AI | PPT Gardener</title><meta name="description" content="Try a clickable photo gallery and compare two rows in a PowerPoint report. See the original, editable layout and interactive HTML side by side with your notes.">
-<link rel="canonical" href="https://pachypodium-brevicaule.github.io/ppt-gardener/">
-<link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/ppt-gardener/"><link rel="alternate" hreflang="ko" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://pachypodium-brevicaule.github.io/ppt-gardener/">
-<meta property="og:title" content="Clean up PowerPoint slides with AI | PPT Gardener"><meta property="og:description" content="Try a clickable photo gallery and compare two rows in a PowerPoint report. See the original, editable layout and interactive HTML side by side with your notes.">
-<meta property="og:image" content="https://pachypodium-brevicaule.github.io/ppt-gardener/structured1.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="leaf.svg"><link rel="stylesheet" href="screen.css">
-<script defer src="try.js"></script></head>
-<body><header><a class="logo" href="https://pachypodium-brevicaule.github.io/ppt-gardener/"><img src="leaf.svg" alt="" width="28" height="28">PPT Gardener <small>Beta</small></a>
-<nav><a lang="ko" href="ko/">한국어</a><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener">GitHub ↗</a></nav></header>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPT Gardener · PowerPoint layout cleanup and interactive HTML</title>
+  <meta name="description" content="Clean up an existing PowerPoint with an AI agent. Try a year chart with notes, compare two rows in a table, or browse a photo gallery while keeping the rest of the slide editable.">
+  <link rel="canonical" href="https://pachypodium-brevicaule.github.io/ppt-gardener/">
+  <link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/ppt-gardener/">
+  <link rel="alternate" hreflang="ko" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pachypodium-brevicaule.github.io/ppt-gardener/">
+  <meta property="og:title" content="PPT Gardener · PowerPoint layout cleanup and interactive HTML">
+  <meta property="og:description" content="Clean up an existing PowerPoint with an AI agent. Try a year chart with notes, compare two rows in a table, or browse a photo gallery while keeping the rest of the slide editable.">
+  <meta property="og:image" content="https://pachypodium-brevicaule.github.io/ppt-gardener/sales-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="leaf.svg">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="try.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><img src="leaf.svg" alt="" width="25" height="25">PPT Gardener <small>Beta</small></a>
+  <nav aria-label="Site">
+    <a id="language" lang="ko" href="ko/">한국어</a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener">GitHub ↗</a>
+    <a class="start" href="https://github.com/Pachypodium-brevicaule/ppt-gardener#install">Installation ↗</a>
+  </nav>
+</header>
 <main>
-<div class="switch"><a id="link-gallery" href="#gallery" aria-current="true">Photo gallery</a><a id="link-compare" href="#compare">Compare rows</a></div>
-<section id="gallery">
-<div class="lead"><h1>Turn overlapping photos into a clickable gallery.</h1>
-<p>Choose a thumbnail or use the arrows. Only the photos change. The title and text beside them stay editable in PowerPoint.</p></div>
-
-<div class="show">
-<div class="stage"><div class="paper" hidden><img alt="Gallery" src="rough1.png"></div>
-<iframe src="gallery.html" title="Gallery" id="gallery-frame"></iframe></div>
-<div class="steps" role="group" aria-label="Show a stage">
-<button data-step="rough" aria-pressed="false"><b>01</b> Original</button>
-<button data-step="structured" aria-pressed="false"><b>02</b> Layout</button>
-<button data-step="active" aria-pressed="true"><b>03</b> Interactive</button>
-</div></div></section>
-<section id="compare" hidden><div class="lead"><h2>Which machine was down longer?</h2>
-<p>Select Mill and Vision system. Any two rows compare total downtime, in minutes. A third selection replaces the first.</p>
-<output id="result" aria-live="polite"></output></div>
-<div class="show">
-<div class="stage"><div class="paper" hidden><img alt="Table" src="rough2.png"><div lang="en" class="narrow"><div class="original-notes" tabindex="0"><p>Cutter had 4 stops totaling 34 min. The longest was 14 min. We replaced 1 part. Press needed 2 new parts. Its longest stop was 26 min, with 3 stops totaling 52 min.</p><p>Mill was down for 86 min in total. Its longest stop was 37 min. We replaced 1 part over 5 stops. Washer had a longest stop of 11 min and 3 stops totaling 21 min, with 0 parts replaced. Assembly robot had 6 stops totaling 63 min and needed 1 new part. Its longest stop was 20 min.</p><p>Vision system had a longest stop of 32 min. Its 9 stops totaled 115 min, with 0 parts replaced. Packer needed 1 new part. It was down for 28 min in total. Its longest stop was 10 min over 4 stops.</p></div><table><thead><tr><th>Equipment</th><th>Stops</th><th>Downtime (min)</th><th>Longest stop (min)</th><th>Parts replaced</th></tr></thead><tbody><tr><th scope="row">Cutter</th><td>4</td><td>34</td><td>14</td><td>1</td></tr><tr><th scope="row">Press</th><td>3</td><td>52</td><td>26</td><td>2</td></tr><tr><th scope="row">Mill</th><td>5</td><td>86</td><td>37</td><td>1</td></tr><tr><th scope="row">Washer</th><td>3</td><td>21</td><td>11</td><td>0</td></tr><tr><th scope="row">Assembly robot</th><td>6</td><td>63</td><td>20</td><td>1</td></tr><tr><th scope="row">Vision system</th><td>9</td><td>115</td><td>32</td><td>0</td></tr><tr><th scope="row">Packer</th><td>4</td><td>28</td><td>10</td><td>1</td></tr></tbody></table></div></div>
-<iframe src="compare.html" title="Table" id="compare-frame"></iframe></div>
-<div class="steps" role="group" aria-label="Show a stage">
-<button data-step="rough" aria-pressed="false"><b>01</b> Original</button>
-<button data-step="structured" aria-pressed="false"><b>02</b> Layout</button>
-<button data-step="active" aria-pressed="true"><b>03</b> Interactive</button>
-</div></div></section>
+  <div class="intro">
+    <h1>Clean up PowerPoint layouts and add interactive HTML.</h1>
+    <p>PPT Gardener is a Python CLI and AI agent skill. Add controls to a chart or table and keep the surrounding text editable.</p>
+  </div>
+  <div class="viewer">
+    <nav class="slides" aria-label="Examples">
+      <h2>Example slides</h2>
+      <a href="#years" id="link-years" aria-current="true">
+        <img src="sales-preview.png" width="120" height="68" alt="">
+        <span><strong>Sales report</strong><span>Explore by year</span></span>
+      </a>
+      <a href="#compare" id="link-compare" aria-current="false">
+        <img src="structured2.png" width="120" height="68" alt="">
+        <span><strong>Downtime log</strong><span>Compare rows</span></span>
+      </a>
+      <a href="#gallery" id="link-gallery" aria-current="false">
+        <img src="structured1.png" width="120" height="68" alt="">
+        <span><strong>Trade show</strong><span>Browse photos</span></span>
+      </a>
+    </nav>
+    <div class="toolbar">
+      <div class="steps" role="group" aria-label="Choose a stage">
+        <button data-step="rough" aria-pressed="false"><b>01</b> Original</button>
+        <button data-step="structured" aria-pressed="false"><b>02</b> Layout</button>
+        <button data-step="active" aria-pressed="true"><b>03</b> Interactive HTML</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <button id="expand" hidden aria-label="Full screen" title="Full screen">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </div>
+    <div class="guidance">
+      <h2 id="tip">Try it</h2>
+      <p id="hint" aria-live="polite">Select a bar to read the notes for that year. The other five years stay in view.</p>
+    </div>
+    <div class="stage" data-step="active">
+      <section id="case-years" aria-label="Sales report">
+        <div class="sheet">
+          <h2>Annual sales, 2021–2026</h2>
+          <p>Sales grew 2.5 times, from KRW 12 billion in 2021 to KRW 30 billion in 2026.</p>
+          <div class="region">
+            <div class="still history" tabindex="0">
+              <div id="plot"></div>
+              <div id="year-notes"></div>
+            </div>
+            <iframe title="Select a year to read its sales notes" id="years-frame" src="years.html?lang=en"></iframe>
+          </div>
+          <em>Fictional sales report. Figures in billions of Korean won.</em>
+        </div>
+      </section>
+      <section id="case-compare" aria-label="Downtime log" hidden>
+        <div class="sheet">
+          <img class="source" src="structured2.png" alt="Line 3 downtime report for seven machines">
+          <div class="region">
+            <div lang="en" class="narrow still"><div class="original-notes" tabindex="0"><p>Cutter had 4 stops totaling 34 min. The longest was 14 min. We replaced 1 part. Press needed 2 new parts. Its longest stop was 26 min, with 3 stops totaling 52 min.</p><p>Mill was down for 86 min in total. Its longest stop was 37 min. We replaced 1 part over 5 stops. Washer had a longest stop of 11 min and 3 stops totaling 21 min, with 0 parts replaced. Assembly robot had 6 stops totaling 63 min and needed 1 new part. Its longest stop was 20 min.</p><p>Vision system had a longest stop of 32 min. Its 9 stops totaled 115 min, with 0 parts replaced. Packer needed 1 new part. It was down for 28 min in total. Its longest stop was 10 min over 4 stops.</p></div><table><thead><tr><th>Equipment</th><th>Stops</th><th>Downtime (min)</th><th>Longest stop (min)</th><th>Parts replaced</th></tr></thead><tbody><tr><th scope="row">Cutter</th><td>4</td><td>34</td><td>14</td><td>1</td></tr><tr><th scope="row">Press</th><td>3</td><td>52</td><td>26</td><td>2</td></tr><tr><th scope="row">Mill</th><td>5</td><td>86</td><td>37</td><td>1</td></tr><tr><th scope="row">Washer</th><td>3</td><td>21</td><td>11</td><td>0</td></tr><tr><th scope="row">Assembly robot</th><td>6</td><td>63</td><td>20</td><td>1</td></tr><tr><th scope="row">Vision system</th><td>9</td><td>115</td><td>32</td><td>0</td></tr><tr><th scope="row">Packer</th><td>4</td><td>28</td><td>10</td><td>1</td></tr></tbody></table></div>
+            <iframe title="Compare downtime for two machines" id="compare-frame" src="compare.html"></iframe>
+          </div>
+        </div>
+      </section>
+      <section id="case-gallery" aria-label="Trade show" hidden>
+        <div class="sheet">
+          <img class="source" src="structured1.png" alt="Trade show report with nine photos of factory automation">
+          <div class="region">
+            <iframe title="Trade show photo gallery" id="gallery-frame" src="gallery.html"></iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="caption">Browser preview using fictional reports. HTML playback in PowerPoint depends on your Office version and organization policy.</p>
+  <noscript>Enable JavaScript to explore the examples.</noscript>
 </main>
-<aside><div><h2>Clean up an existing PowerPoint</h2>
-<p>PPT Gardener is a Python tool and AI agent skill for PowerPoint layout cleanup. An agent or a person maps scattered images and numbers to the source. The tool builds an editable PPTX and can embed interactive HTML in the selected area.</p>
-<p>This browser demo uses fictional records and AI-generated photos. The comparison summary and mobile layout are specific to this page. Test playback in your version of PowerPoint.</p></div>
-<div class="downloads"><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-example.pptx">Download the example PPTX ↓</a>
-<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener#install">Install PPT Gardener ↗</a>
-<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4">Watch the 32-second demo ↓</a>
-<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1 ↗</a></div></aside>
-<footer><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/issues/new">Report an issue</a><span>This demo runs in your browser. No uploads.</span></footer>
-</body></html>
+<aside>
+  <div>
+    <h2>Using PPT Gardener on your slides</h2>
+    <p>Use the Python CLI or give the skill to your AI agent. Start with a copy of your PPTX. An agent or a person first matches scattered photos and numbers to the source. Keep the editable layout for later changes.</p>
+    <p>The example PPTX contains the downtime table and AI-generated photos. The sales walkthrough illustrates a single-series chart with a note for each year. That example, the small-screen layout and the extra comparison summary are browser demos.</p>
+  </div>
+  <div class="downloads">
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener#install">Install the tool or agent skill <span>↗</span></a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-example.pptx">Download example PPTX <span>↓</span></a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-en.mp4">Download demo video · 32 s <span>↓</span></a>
+  </div>
+</aside>
+<footer>
+  <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1</a>
+  <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/issues/new">Report an issue</a>
+  <span>Browser demo · No upload required</span>
+</footer>
+</body>
+</html>

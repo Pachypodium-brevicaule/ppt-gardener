@@ -1,49 +1,121 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PPT 깔끔하게 정리하기 · 사진 정렬과 표 비교 | PPT Gardener</title><meta name="description" content="기존 파워포인트 보고서에서 겹친 사진을 정렬하고 줄글을 편집 가능한 표로 바꿉니다. HTML 사진 갤러리와 설비별 정지 시간 비교를 설치 없이 체험하세요.">
-<link rel="canonical" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
-<link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/ppt-gardener/"><link rel="alternate" hreflang="ko" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
-<meta property="og:title" content="PPT 깔끔하게 정리하기 · 사진 정렬과 표 비교 | PPT Gardener"><meta property="og:description" content="기존 파워포인트 보고서에서 겹친 사진을 정렬하고 줄글을 편집 가능한 표로 바꿉니다. HTML 사진 갤러리와 설비별 정지 시간 비교를 설치 없이 체험하세요.">
-<meta property="og:image" content="https://pachypodium-brevicaule.github.io/ppt-gardener/structured1.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../leaf.svg"><link rel="stylesheet" href="../screen.css">
-<script defer src="../try.js"></script></head>
-<body><header><a class="logo" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/"><img src="../leaf.svg" alt="" width="28" height="28">PPT Gardener <small>Beta</small></a>
-<nav><a lang="en" href="../">English</a><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener">GitHub ↗</a></nav></header>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPT Gardener · 파워포인트 레이아웃 정리와 HTML 기능 추가</title>
+  <meta name="description" content="AI로 기존 PPT를 깔끔하게 정리하고 필요한 부분에만 HTML로 기능을 더하세요. 연도별 차트 설명, 표의 두 행 비교, 사진 넘기기를 직접 체험할 수 있습니다.">
+  <link rel="canonical" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
+  <link rel="alternate" hreflang="en" href="https://pachypodium-brevicaule.github.io/ppt-gardener/">
+  <link rel="alternate" hreflang="ko" href="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pachypodium-brevicaule.github.io/ppt-gardener/ko/">
+  <meta property="og:title" content="PPT Gardener · 파워포인트 레이아웃 정리와 HTML 기능 추가">
+  <meta property="og:description" content="AI로 기존 PPT를 깔끔하게 정리하고 필요한 부분에만 HTML로 기능을 더하세요. 연도별 차트 설명, 표의 두 행 비교, 사진 넘기기를 직접 체험할 수 있습니다.">
+  <meta property="og:image" content="https://pachypodium-brevicaule.github.io/ppt-gardener/sales-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../leaf.svg">
+  <link rel="stylesheet" href="../screen.css">
+  <script defer src="../try.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><img src="../leaf.svg" alt="" width="25" height="25">PPT Gardener <small>Beta</small></a>
+  <nav aria-label="사이트">
+    <a id="language" lang="en" href="../">English</a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener">GitHub ↗</a>
+    <a class="start" href="https://github.com/Pachypodium-brevicaule/ppt-gardener/blob/main/README.ko.md#설치와-실행">설치 방법 ↗</a>
+  </nav>
+</header>
 <main>
-<div class="switch"><a id="link-gallery" href="#gallery" aria-current="true">사진 갤러리</a><a id="link-compare" href="#compare">표 비교</a></div>
-<section id="gallery">
-<div class="lead"><h1>겹친 사진 9장을 한&nbsp;장씩 넘겨보세요.</h1>
-<p>썸네일을 누르거나 화살표로 넘겨보세요. 사진 영역만 바뀌고 제목과 본문은 PowerPoint에서 계속 편집할 수 있습니다.</p></div>
-
-<div class="show">
-<div class="stage"><div class="paper" hidden><img alt="갤러리" src="../rough1.png"></div>
-<iframe src="../gallery.html" title="갤러리" id="gallery-frame"></iframe></div>
-<div class="steps" role="group" aria-label="단계 선택">
-<button data-step="rough" aria-pressed="false"><b>01</b> 원본</button>
-<button data-step="structured" aria-pressed="false"><b>02</b> 정렬</button>
-<button data-step="active" aria-pressed="true"><b>03</b> HTML</button>
-</div></div></section>
-<section id="compare" hidden><div class="lead"><h2>어느 설비가 더 오래 멈췄을까요?</h2>
-<p>Mill과 Vision system 두 행을 눌러보세요. 어느 칸을 눌러도 총 정지 시간(분)을 비교합니다. 세 번째 선택은 첫 번째 설비를 대체합니다.</p>
-<output id="result" aria-live="polite"></output></div>
-<div class="show">
-<div class="stage"><div class="paper" hidden><img alt="비교표" src="../rough2.png"><div lang="en" class="narrow"><div class="original-notes" tabindex="0"><p>Cutter had 4 stops totaling 34 min. The longest was 14 min. We replaced 1 part. Press needed 2 new parts. Its longest stop was 26 min, with 3 stops totaling 52 min.</p><p>Mill was down for 86 min in total. Its longest stop was 37 min. We replaced 1 part over 5 stops. Washer had a longest stop of 11 min and 3 stops totaling 21 min, with 0 parts replaced. Assembly robot had 6 stops totaling 63 min and needed 1 new part. Its longest stop was 20 min.</p><p>Vision system had a longest stop of 32 min. Its 9 stops totaled 115 min, with 0 parts replaced. Packer needed 1 new part. It was down for 28 min in total. Its longest stop was 10 min over 4 stops.</p></div><table><thead><tr><th>Equipment</th><th>Stops</th><th>Downtime (min)</th><th>Longest stop (min)</th><th>Parts replaced</th></tr></thead><tbody><tr><th scope="row">Cutter</th><td>4</td><td>34</td><td>14</td><td>1</td></tr><tr><th scope="row">Press</th><td>3</td><td>52</td><td>26</td><td>2</td></tr><tr><th scope="row">Mill</th><td>5</td><td>86</td><td>37</td><td>1</td></tr><tr><th scope="row">Washer</th><td>3</td><td>21</td><td>11</td><td>0</td></tr><tr><th scope="row">Assembly robot</th><td>6</td><td>63</td><td>20</td><td>1</td></tr><tr><th scope="row">Vision system</th><td>9</td><td>115</td><td>32</td><td>0</td></tr><tr><th scope="row">Packer</th><td>4</td><td>28</td><td>10</td><td>1</td></tr></tbody></table></div></div>
-<iframe src="../compare.html" title="비교표" id="compare-frame"></iframe></div>
-<div class="steps" role="group" aria-label="단계 선택">
-<button data-step="rough" aria-pressed="false"><b>01</b> 원본</button>
-<button data-step="structured" aria-pressed="false"><b>02</b> 정렬</button>
-<button data-step="active" aria-pressed="true"><b>03</b> HTML</button>
-</div></div></section>
+  <div class="intro">
+    <h1>PPT 레이아웃을 정리하고 필요한 곳에만 HTML 기능을 더합니다.</h1>
+    <p>기존 파워포인트를 다듬는 Python 도구이자 AI 에이전트 스킬입니다. 표와 차트에 기능을 더해도 주변 글은 계속 편집할 수 있습니다.</p>
+  </div>
+  <div class="viewer">
+    <nav class="slides" aria-label="예시 선택">
+      <h2>예시 슬라이드</h2>
+      <a href="#years" id="link-years" aria-current="true">
+        <img src="../sales-preview.png" width="120" height="68" alt="">
+        <span><strong>매출 보고서</strong><span>연도별 설명</span></span>
+      </a>
+      <a href="#compare" id="link-compare" aria-current="false">
+        <img src="../structured2.png" width="120" height="68" alt="">
+        <span><strong>설비 정지 이력</strong><span>두 행 비교</span></span>
+      </a>
+      <a href="#gallery" id="link-gallery" aria-current="false">
+        <img src="../structured1.png" width="120" height="68" alt="">
+        <span><strong>전시회 보고서</strong><span>사진 넘기기</span></span>
+      </a>
+    </nav>
+    <div class="toolbar">
+      <div class="steps" role="group" aria-label="단계 선택">
+        <button data-step="rough" aria-pressed="false"><b>01</b> 원본</button>
+        <button data-step="structured" aria-pressed="false"><b>02</b> 배치 정리</button>
+        <button data-step="active" aria-pressed="true"><b>03</b> HTML 적용</button>
+      </div>
+      <output id="result" aria-live="polite"></output>
+      <button id="expand" hidden aria-label="전체 화면" title="전체 화면">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </div>
+    <div class="guidance">
+      <h2 id="tip">직접 해보기</h2>
+      <p id="hint" aria-live="polite">막대를 눌러 해당 연도의 설명을 읽어 보세요. 6년간의 매출 추이는 그대로 보입니다.</p>
+    </div>
+    <div class="stage" data-step="active">
+      <section id="case-years" aria-label="매출 보고서">
+        <div class="sheet">
+          <h2>2021–2026년 연간 매출</h2>
+          <p>2026년 매출은 300억 원으로, 2021년 매출 120억 원의 2.5배입니다.</p>
+          <div class="region">
+            <div class="still history" tabindex="0">
+              <div id="plot"></div>
+              <div id="year-notes"></div>
+            </div>
+            <iframe title="연도별 매출과 설명" id="years-frame" src="../years.html?lang=ko"></iframe>
+          </div>
+          <em>예시를 위해 만든 가상 매출 자료입니다. 단위는 억 원입니다.</em>
+        </div>
+      </section>
+      <section id="case-compare" aria-label="설비 정지 이력" hidden>
+        <div class="sheet">
+          <img class="source" src="../structured2.png" alt="3번 라인 설비 7대 정지 이력">
+          <div class="region">
+            <div lang="en" class="narrow still"><div class="original-notes" tabindex="0"><p>Cutter had 4 stops totaling 34 min. The longest was 14 min. We replaced 1 part. Press needed 2 new parts. Its longest stop was 26 min, with 3 stops totaling 52 min.</p><p>Mill was down for 86 min in total. Its longest stop was 37 min. We replaced 1 part over 5 stops. Washer had a longest stop of 11 min and 3 stops totaling 21 min, with 0 parts replaced. Assembly robot had 6 stops totaling 63 min and needed 1 new part. Its longest stop was 20 min.</p><p>Vision system had a longest stop of 32 min. Its 9 stops totaled 115 min, with 0 parts replaced. Packer needed 1 new part. It was down for 28 min in total. Its longest stop was 10 min over 4 stops.</p></div><table><thead><tr><th>Equipment</th><th>Stops</th><th>Downtime (min)</th><th>Longest stop (min)</th><th>Parts replaced</th></tr></thead><tbody><tr><th scope="row">Cutter</th><td>4</td><td>34</td><td>14</td><td>1</td></tr><tr><th scope="row">Press</th><td>3</td><td>52</td><td>26</td><td>2</td></tr><tr><th scope="row">Mill</th><td>5</td><td>86</td><td>37</td><td>1</td></tr><tr><th scope="row">Washer</th><td>3</td><td>21</td><td>11</td><td>0</td></tr><tr><th scope="row">Assembly robot</th><td>6</td><td>63</td><td>20</td><td>1</td></tr><tr><th scope="row">Vision system</th><td>9</td><td>115</td><td>32</td><td>0</td></tr><tr><th scope="row">Packer</th><td>4</td><td>28</td><td>10</td><td>1</td></tr></tbody></table></div>
+            <iframe title="설비 두 대의 정지 시간 비교" id="compare-frame" src="../compare.html"></iframe>
+          </div>
+        </div>
+      </section>
+      <section id="case-gallery" aria-label="전시회 보고서" hidden>
+        <div class="sheet">
+          <img class="source" src="../structured1.png" alt="공장 자동화 전시회 사진 9장과 관찰 내용">
+          <div class="region">
+            <iframe title="전시회 사진 갤러리" id="gallery-frame" src="../gallery.html"></iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="caption">가상 보고서를 사용한 브라우저 체험입니다. PowerPoint에서 HTML을 재생할 수 있는지는 Office 버전과 조직 정책에 따라 달라집니다.</p>
+  <noscript>예시를 직접 조작하려면 자바스크립트를 켜세요.</noscript>
 </main>
-<aside><div><h2>기존 PPT 깔끔하게 정리하기</h2>
-<p>PPT Gardener는 파워포인트 정리를 위한 Python 도구이자 AI 에이전트 스킬입니다. 에이전트나 사람이 원본 사진과 숫자의 위치를 지정하면 편집 가능한 PPTX를 만들고 필요한 부분만 HTML로 전환합니다.</p>
-<p>브라우저 체험에는 가상 기록과 AI 생성 사진을 사용했습니다. 비교 해설과 모바일 배치는 이 페이지에서만 제공합니다. 실제 PowerPoint 재생은 사용 환경에서 확인해 주세요.</p></div>
-<div class="downloads"><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-example.pptx">예시 PPTX 받기 ↓</a>
-<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/blob/main/README.ko.md">설치 방법 ↗</a>
-<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-ko.mp4">32초 소개 영상 ↓</a>
-<a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1 ↗</a></div></aside>
-<footer><a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/issues/new">문제 제보</a><span>파일 업로드 없이 체험할 수 있습니다.</span></footer>
-</body></html>
+<aside>
+  <div>
+    <h2>내 PPT에 적용하려면</h2>
+    <p>원본 PPTX의 사본을 준비하고 Python 도구를 실행하거나 AI 에이전트에 스킬을 설치하세요. 흩어진 사진과 줄글 속 수치는 에이전트나 사람이 원본과 먼저 대조합니다. 나중에 고칠 수 있도록 편집 가능한 정리본도 함께 남깁니다.</p>
+    <p>예시 PPTX에는 설비 이력표와 AI로 생성한 전시회 사진이 들어 있습니다. 단일 계열 차트에 연도별 설명이 붙은 매출 사례와 모바일 배치, 비교 결과 해설은 웹에서만 보여 드립니다.</p>
+  </div>
+  <div class="downloads">
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/blob/main/README.ko.md#설치와-실행">도구 및 스킬 설치 방법 <span>↗</span></a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-example.pptx">예시 PPTX 받기 <span>↓</span></a>
+    <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/download/v0.1.0-beta.1/ppt-gardener-demo-ko.mp4">32초 소개 영상 받기 <span>↓</span></a>
+  </div>
+</aside>
+<footer>
+  <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1">v0.1.0-beta.1</a>
+  <a href="https://github.com/Pachypodium-brevicaule/ppt-gardener/issues/new">문제 제보</a>
+  <span>브라우저 체험에는 파일 업로드가 필요 없습니다.</span>
+</footer>
+</body>
+</html>
