@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#222628;--paper:#FFFFFF;--accent:#3B5B5E;--row:12.50000000vh;--reserve:88rem}
+* {box-sizing:border-box}
+html {font-size:min(.08561644vw,calc(var(--row) / 60.625)); background:var(--paper)}
+body {margin:0;color:var(--ink);font:20rem/1.25 Arial,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main {position:fixed;inset:0}
+table {table-layout:fixed;border-spacing:0;height:100%;width:100%;white-space:nowrap}
+th,td {padding:0 14rem 0 13rem;text-align:right;vertical-align:middle;position:relative;overflow:hidden}
+th:first-child {text-align:left}
+thead th {background:var(--ink);color:var(--paper);font-weight:700;height:var(--row)}
+thead th:first-child {width:24.5%}
+thead output {position:absolute;right:14rem;top:50%;transform:translateY(-50%);font-size:16rem;
+ color:color-mix(in srgb,var(--paper) 80%,var(--ink));font-weight:400}
+body:not([data-selected=""]) output {font-weight:700;color:color-mix(in srgb,var(--paper) 74%,#c06d30)}
+tbody tr {cursor:pointer;height:var(--row);background:var(--paper)}
+tbody :is(th,td) {box-shadow:inset 0 -1rem color-mix(in srgb,var(--ink) 20%,var(--paper))}
+button {padding:0;text-align:inherit;border:0;background:none;font:inherit;color:inherit;cursor:pointer;width:100%;display:block;min-height:26rem}
+button:focus-visible {outline:2rem solid var(--accent);outline-offset:3rem}
+.bar {position:absolute;display:block;left:19rem;height:6rem;top:calc(50% - 3rem);
+ background:color-mix(in srgb,var(--accent) 75%,var(--paper));width:calc(100% - var(--reserve));transform-origin:left}
+tr[aria-selected=true] {background:color-mix(in srgb,#ce8e48 22%,var(--paper));font-weight:700}
+tr[aria-selected=true] th::before {content:"";position:absolute;inset:0 auto 0 0;width:6rem;background:#ac5929}
+tr[aria-selected=true] .bar {background:#ac5929;height:9rem;top:calc(50% - 4.5rem)}
+</style></head>
+<body data-active="-1" data-selected="">
+<main><table><thead><tr></tr></thead><tbody></tbody></table></main>
+<div hidden><script type="application/json" id="seed">{"headers":["Equipment","Stops","Downtime (min)","Longest stop (min)","Parts replaced"],"rows":[["Cutter","4","34","14","1"],["Press","3","52","26","2"],["Mill","5","86","37","1"],["Washer","3","21","11","0"],["Assembly robot","6","63","20","1"],["Vision system","9","115","32","0"],["Packer","4","28","10","1"]],"metric":2,"ratios":[0.2956521739130435,0.45217391304347826,0.7478260869565218,0.1826086956521739,0.5478260869565217,1.0,0.24347826086956523],"diff":[["0 min difference","18 min difference","52 min difference","13 min difference","29 min difference","81 min difference","6 min difference"],["18 min difference","0 min difference","34 min difference","31 min difference","11 min difference","63 min difference","24 min difference"],["52 min difference","34 min difference","0 min difference","65 min difference","23 min difference","29 min difference","58 min difference"],["13 min difference","31 min difference","65 min difference","0 min difference","42 min difference","94 min difference","7 min difference"],["29 min difference","11 min difference","23 min difference","42 min difference","0 min difference","52 min difference","35 min difference"],["81 min difference","63 min difference","29 min difference","94 min difference","52 min difference","0 min difference","87 min difference"],["6 min difference","24 min difference","58 min difference","7 min difference","35 min difference","87 min difference","0 min difference"]],"lang":"en","prompts":["Select two rows","Select one more"]}</script></div>
+<script>
+(() => {
+  const data=JSON.parse(document.getElementById('seed').textContent), selected=[];
+  function put(parent, tag, text='') {
+    const el=document.createElement(tag); el.textContent=text; parent.append(el); return el;
+  }
+  const head=document.querySelector('thead tr'), body=document.querySelector('tbody');
+  data.headers.forEach(h=>{const th=put(head,'th'); th.scope='col'; put(th,'span',h)});
+  const delta=put(head.firstChild,'output');
+  delta.id='delta'; delta.setAttribute('aria-live','polite');
+  const rows=data.rows.map((values,i)=>{
+    const row=put(body,'tr'); row.dataset.index=i;
+    const label=put(row,'th'); label.scope='row';
+    const button=put(label,'button',values[0]); button.type='button'; button.dataset.index=i;
+    for(let j=1;j<values.length;j++) {
+      const cell=put(row,'td',values[j]);
+      if(j===data.metric) {
+        const bar=put(cell,'i'); bar.className='bar'; bar.setAttribute('aria-hidden','true');
+        bar.style.transform='scaleX('+data.ratios[i]+')';
+      }
+    }
+    row.addEventListener('click',()=>{
+      const at=selected.indexOf(i);
+      if(at<0) { if(selected.length===2)selected.shift(); selected.push(i) }
+      else selected.splice(at,1);
+      update();
+    });
+    row.addEventListener('keydown',e=>{
+      if(e.altKey || e.ctrlKey || e.metaKey)return;
+      if(e.key==='Escape'){selected.length=0;update();return}
+      const to={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:data.rows.length-1}[e.key];
+      if(typeof to!=='number')return;
+      e.preventDefault();rows[(to+rows.length)%rows.length].querySelector('button').focus();
+    });
+    return row;
+  });
+  function update(){
+    rows.forEach((row,i)=>{
+      const active=String(selected.includes(i));
+      row.setAttribute('aria-selected',active);
+      row.querySelector('button').setAttribute('aria-pressed',active);
+    });
+    document.body.dataset.selected=selected.join(',');
+    document.body.dataset.active=selected.length?selected[selected.length-1]:-1;
+    delta.textContent=selected.length===2?data.diff[selected[0]][selected[1]]:data.prompts[selected.length];
+  }
+  update();
+})();
+</script></body></html>

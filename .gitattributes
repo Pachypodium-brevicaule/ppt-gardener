@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pptx binary
+*.png binary
+*.gif binary
+examples/** -text
+tests/fixtures/** -text
+vendor/** -text

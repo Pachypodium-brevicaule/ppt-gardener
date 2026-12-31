@@ -1,0 +1,3 @@
+# Office Interactive HTML
+
+The four Python modules under scripts are unmodified runtime files from [Pachypodium-brevicaule/office-interactive-html at d5eb403](https://github.com/Pachypodium-brevicaule/office-interactive-html/tree/d5eb403405c433184f1ee1254c180f2f367ae57e/office-interactive-html/scripts). See [LICENSE](LICENSE). This subset supports calling build with a supplied poster. Use the upstream distribution for the complete skill, optional assets, tests and examples.

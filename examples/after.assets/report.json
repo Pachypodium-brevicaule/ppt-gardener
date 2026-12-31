@@ -1,0 +1,362 @@
+{
+  "size": [
+    1280.0,
+    720.0
+  ],
+  "slides": 2,
+  "regions": [
+    {
+      "kind": "gallery",
+      "ids": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "items": [
+        {
+          "id": 4,
+          "label": "Robot arm moving a part",
+          "part": "ppt/media/image.jpeg"
+        },
+        {
+          "id": 5,
+          "label": "Gripper holding a gear",
+          "part": "ppt/media/image2.jpeg"
+        },
+        {
+          "id": 6,
+          "label": "Camera inspecting metal parts",
+          "part": "ppt/media/image3.jpeg"
+        },
+        {
+          "id": 7,
+          "label": "Cobot sorting parts",
+          "part": "ppt/media/image4.jpeg"
+        },
+        {
+          "id": 8,
+          "label": "Trade show floor",
+          "part": "ppt/media/image5.jpeg"
+        },
+        {
+          "id": 9,
+          "label": "Autonomous transport robot",
+          "part": "ppt/media/image6.jpeg"
+        },
+        {
+          "id": 10,
+          "label": "Precision-machined parts",
+          "part": "ppt/media/image7.jpeg"
+        },
+        {
+          "id": 11,
+          "label": "Circuit board inspection",
+          "part": "ppt/media/image8.jpeg"
+        },
+        {
+          "id": 12,
+          "label": "Assembly line demonstration",
+          "part": "ppt/media/image9.jpeg"
+        }
+      ],
+      "reason": "같은 크기의 그림 9개가 3행 3열로 정렬돼 있습니다.",
+      "slide": 1,
+      "key": "1.1",
+      "box": [
+        58.0,
+        151.0,
+        749.0,
+        484.2391601049868
+      ],
+      "tone": {
+        "ink": "#222628",
+        "paper": "#FFFFFF",
+        "accent": "#3B4D5E",
+        "font": "Arial",
+        "style": "auto"
+      },
+      "opt_in": false,
+      "template": "gallery@2.2",
+      "source_palette": true,
+      "browser_test": {
+        "initial_index": 0,
+        "clicked": 9,
+        "viewport": [
+          749,
+          484
+        ],
+        "scales": [
+          1.0,
+          0.7
+        ],
+        "states_tested": 18,
+        "quality": "pass"
+      },
+      "html_sha256": "7e36611a30f0054776ce86d098e48ecfbcdf2d78a343df444336bf1ba74ccfb8",
+      "png_sha256": "f6217c8f12aaeb359819b20c3419d2a1b04e8561f7effe45bf98a2605329b72a",
+      "audit": [
+        {
+          "line": 61,
+          "code": "INPUT",
+          "message": "Offer on-screen buttons and listen to input events."
+        }
+      ],
+      "utf16": 625688,
+      "shape": 18,
+      "poster": "ppt/media/region-preview-1.png",
+      "web": "ppt/webextensions/webextension1.xml"
+    },
+    {
+      "kind": "records",
+      "ids": [
+        4
+      ],
+      "title": "",
+      "headers": [
+        "Equipment",
+        "Stops",
+        "Downtime (min)",
+        "Longest stop (min)",
+        "Parts replaced"
+      ],
+      "items": [
+        {
+          "label": "Cutter",
+          "values": [
+            "Cutter",
+            "4",
+            "34",
+            "14",
+            "1"
+          ],
+          "underlined": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Press",
+          "values": [
+            "Press",
+            "3",
+            "52",
+            "26",
+            "2"
+          ],
+          "underlined": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Mill",
+          "values": [
+            "Mill",
+            "5",
+            "86",
+            "37",
+            "1"
+          ],
+          "underlined": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Washer",
+          "values": [
+            "Washer",
+            "3",
+            "21",
+            "11",
+            "0"
+          ],
+          "underlined": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Assembly robot",
+          "values": [
+            "Assembly robot",
+            "6",
+            "63",
+            "20",
+            "1"
+          ],
+          "underlined": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Vision system",
+          "values": [
+            "Vision system",
+            "9",
+            "115",
+            "32",
+            "0"
+          ],
+          "underlined": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "label": "Packer",
+          "values": [
+            "Packer",
+            "4",
+            "28",
+            "10",
+            "1"
+          ],
+          "underlined": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "label_count": 1,
+      "paired": false,
+      "design": [
+        1168,
+        485
+      ],
+      "reason": "Keep all records visible and compare two rows on the selected metric.",
+      "slide": 2,
+      "key": "2.1",
+      "box": [
+        56.0,
+        155.0,
+        1168.0,
+        485.0
+      ],
+      "tone": {
+        "ink": "#222628",
+        "paper": "#FFFFFF",
+        "accent": "#3B5B5E",
+        "font": "맑은 고딕",
+        "style": "auto"
+      },
+      "opt_in": false,
+      "template": "compare@1",
+      "initial": -1,
+      "compare_column": 3,
+      "source_palette": true,
+      "browser_test": {
+        "initial_index": -1,
+        "clicked": 7,
+        "viewport": [
+          1168,
+          485
+        ],
+        "scales": [
+          1.0,
+          0.7
+        ],
+        "states_tested": 58,
+        "quality": "pass"
+      },
+      "html_sha256": "89585040cdf3aad736c5ba236993b2b8baf0a3dbbb94246e7a606a5af92c84ed",
+      "png_sha256": "559ee3a67bb1477c1451ebc542a3c2c9cf8d07daeb4fefaa99e27436164d7d2c",
+      "audit": [
+        {
+          "line": 31,
+          "code": "INPUT",
+          "message": "Offer on-screen buttons and listen to input events."
+        },
+        {
+          "line": 31,
+          "code": "CONTEXT",
+          "message": "Test messaging only within an authorized context."
+        }
+      ],
+      "utf16": 5829,
+      "shape": 6,
+      "poster": "ppt/media/region-preview-2.png",
+      "web": "ppt/webextensions/webextension2.xml"
+    }
+  ],
+  "skipped": [],
+  "recovery_candidates": [],
+  "source_sha256": "bcc7b255c84bd648f3262336f3653adfaf530032ebbf3a3b2bb38ddf960d8de4",
+  "recovery_active": {
+    "level": "high",
+    "html": [
+      "1.1",
+      "2.1"
+    ],
+    "native": []
+  },
+  "compare_column": 3,
+  "source_palette": true,
+  "mode": "interactive",
+  "converter": "office_html.py",
+  "style": "auto",
+  "recovery": {
+    "structured_sha256": "a47c081d9cacba51a2812897d5ed04641e6c54d38a849dd71c1e5d7c02903789",
+    "plan_sha256": "ec365c402dcce102b8a5d0df4fddbd690f25677c3ba93301732d04106885998e",
+    "photos": 9,
+    "cells": 28
+  },
+  "template_version": "2.2",
+  "checks": [
+    "source values",
+    "geometry",
+    "control size",
+    "contrast on solid backgrounds",
+    "other slide content",
+    "package links"
+  ],
+  "package": {
+    "original_parts": 49,
+    "identical_parts": 44,
+    "changed": [
+      "[Content_Types].xml",
+      "ppt/slides/_rels/slide1.xml.rels",
+      "ppt/slides/_rels/slide2.xml.rels",
+      "ppt/slides/slide1.xml",
+      "ppt/slides/slide2.xml"
+    ],
+    "added": [
+      "ppt/media/region-preview-1.png",
+      "ppt/media/region-preview-2.png",
+      "ppt/webextensions/_rels/webextension1.xml.rels",
+      "ppt/webextensions/_rels/webextension2.xml.rels",
+      "ppt/webextensions/webextension1.xml",
+      "ppt/webextensions/webextension2.xml"
+    ]
+  },
+  "file_sha256": "038468e4feb1f2b979fc3c63587306a8aab9298348d877c6bc670f7928fe5803",
+  "office_runtime": "not_checked"
+}

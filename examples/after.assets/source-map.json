@@ -1,0 +1,600 @@
+{
+  "source_sha256": "bcc7b255c84bd648f3262336f3653adfaf530032ebbf3a3b2bb38ddf960d8de4",
+  "regions": [
+    {
+      "slide": 1,
+      "kind": "gallery",
+      "ids": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "output_ids": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "box": [
+        58.0,
+        151.0,
+        749.0,
+        484.2391601049869
+      ],
+      "photos": [
+        {
+          "id": 4,
+          "label": "Robot arm moving a part",
+          "part": "ppt/media/image.jpeg",
+          "sha256": "a655833615ad730f6db07cb29723782b48d510c595245d6f8d43791b46580f91",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            58.0,
+            154.0,
+            279.0,
+            184.7134908136483
+          ],
+          "after": [
+            58.0,
+            151.0,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 5,
+          "label": "Gripper holding a gear",
+          "part": "ppt/media/image2.jpeg",
+          "sha256": "a725834b97885b6ade665ba254423126fbc59f16b481ca67e7a43623b7796a27",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            489.0,
+            176.0,
+            220.0,
+            145.65217847769028
+          ],
+          "after": [
+            311.0,
+            151.0,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 6,
+          "label": "Camera inspecting metal parts",
+          "part": "ppt/media/image3.jpeg",
+          "sha256": "a363ec6387c4061116ff69d54e8a15573239fb67f9e467de4ed9f3a1aa12aed5",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            235.0,
+            285.0,
+            251.0,
+            166.1758530183727
+          ],
+          "after": [
+            564.0,
+            151.0,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 7,
+          "label": "Cobot sorting parts",
+          "part": "ppt/media/image4.jpeg",
+          "sha256": "d1b35a8bbc545ae66bca1b09bf324ceb7fbbbdfa9ebe5988a11bfa4f64fc94e6",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            552.0,
+            306.0,
+            255.0,
+            168.8241469816273
+          ],
+          "after": [
+            58.0,
+            315.74638670166235,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 8,
+          "label": "Trade show floor",
+          "part": "ppt/media/image5.jpeg",
+          "sha256": "081b9d0e5c59492fc526f9b8e543072d26c88d9f645a69d060f581b0f7e8fc05",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            64.0,
+            440.0,
+            278.0,
+            184.05133858267718
+          ],
+          "after": [
+            311.0,
+            315.74638670166235,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 9,
+          "label": "Autonomous transport robot",
+          "part": "ppt/media/image6.jpeg",
+          "sha256": "9d2f0a120f9fdecd1b949a04b0bf55419366504cefa49ad08939d2c34d915de5",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            632.0,
+            526.0,
+            165.0,
+            109.23916010498688
+          ],
+          "after": [
+            564.0,
+            315.74638670166235,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 10,
+          "label": "Precision-machined parts",
+          "part": "ppt/media/image7.jpeg",
+          "sha256": "90a0b82811ce346941c284a44b484958432762571c04a5a31642248c7749dc5e",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            362.0,
+            151.0,
+            149.0,
+            98.64619422572179
+          ],
+          "after": [
+            58.0,
+            480.49277340332463,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 11,
+          "label": "Circuit board inspection",
+          "part": "ppt/media/image8.jpeg",
+          "sha256": "207d16c06654aec6b2e5dd0556e6439fd8c42dbda9e62b7c6569168e996fc627",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            351.0,
+            425.0,
+            312.0,
+            206.5612598425197
+          ],
+          "after": [
+            311.0,
+            480.49277340332463,
+            243.0,
+            154.74638670166232
+          ]
+        },
+        {
+          "id": 12,
+          "label": "Assembly line demonstration",
+          "part": "ppt/media/image9.jpeg",
+          "sha256": "d94ffae11836b6d3c063fffa4e291ab90d2e3728906640be5c841909a589da75",
+          "size": [
+            506,
+            335
+          ],
+          "before": [
+            90.0,
+            317.0,
+            150.0,
+            99.30834645669292
+          ],
+          "after": [
+            564.0,
+            480.49277340332463,
+            243.0,
+            154.74638670166232
+          ]
+        }
+      ],
+      "columns": 3,
+      "rows": 3
+    },
+    {
+      "slide": 2,
+      "kind": "records",
+      "ids": [
+        4
+      ],
+      "output_ids": [
+        4
+      ],
+      "box": [
+        56.0,
+        155.0,
+        1168.0,
+        485.0
+      ],
+      "sources": [
+        {
+          "id": 4,
+          "text": "Cutter had 4 stops totaling 34 min. The longest was 14 min. We replaced 1 part. Press needed 2 new parts. Its longest stop was 26 min, with 3 stops totaling 52 min.\nMill was down for 86 min in total. Its longest stop was 37 min. We replaced 1 part over 5 stops. Washer had a longest stop of 11 min and 3 stops totaling 21 min, with 0 parts replaced. Assembly robot had 6 stops totaling 63 min and needed 1 new part. Its longest stop was 20 min.\nVision system had a longest stop of 32 min. Its 9 stops totaled 115 min, with 0 parts replaced. Packer needed 1 new part. It was down for 28 min in total. Its longest stop was 10 min over 4 stops."
+        }
+      ],
+      "cells": [
+        {
+          "ref": "4:1",
+          "shape": 4,
+          "start": 11,
+          "end": 12,
+          "row": "Cutter",
+          "group": "",
+          "metric": "Stops",
+          "value": "4",
+          "unit": "",
+          "context": "Cutter had 4 stops to"
+        },
+        {
+          "ref": "4:2",
+          "shape": 4,
+          "start": 28,
+          "end": 30,
+          "row": "Cutter",
+          "group": "",
+          "metric": "Downtime (min)",
+          "value": "34",
+          "unit": "min",
+          "context": "ops totaling 34 min. The"
+        },
+        {
+          "ref": "4:3",
+          "shape": 4,
+          "start": 52,
+          "end": 54,
+          "row": "Cutter",
+          "group": "",
+          "metric": "Longest stop (min)",
+          "value": "14",
+          "unit": "min",
+          "context": "longest was 14 min. We"
+        },
+        {
+          "ref": "4:4",
+          "shape": 4,
+          "start": 72,
+          "end": 73,
+          "row": "Cutter",
+          "group": "",
+          "metric": "Parts replaced",
+          "value": "1",
+          "unit": "",
+          "context": "We replaced 1 part. Pr"
+        },
+        {
+          "ref": "4:7",
+          "shape": 4,
+          "start": 140,
+          "end": 141,
+          "row": "Press",
+          "group": "",
+          "metric": "Stops",
+          "value": "3",
+          "unit": "",
+          "context": "26 min, with 3 stops to"
+        },
+        {
+          "ref": "4:8",
+          "shape": 4,
+          "start": 157,
+          "end": 159,
+          "row": "Press",
+          "group": "",
+          "metric": "Downtime (min)",
+          "value": "52",
+          "unit": "min",
+          "context": "ops totaling 52 min.\nMil"
+        },
+        {
+          "ref": "4:6",
+          "shape": 4,
+          "start": 127,
+          "end": 129,
+          "row": "Press",
+          "group": "",
+          "metric": "Longest stop (min)",
+          "value": "26",
+          "unit": "min",
+          "context": "est stop was 26 min, wit"
+        },
+        {
+          "ref": "4:5",
+          "shape": 4,
+          "start": 93,
+          "end": 94,
+          "row": "Press",
+          "group": "",
+          "metric": "Parts replaced",
+          "value": "2",
+          "unit": "",
+          "context": "Press needed 2 new part"
+        },
+        {
+          "ref": "4:12",
+          "shape": 4,
+          "start": 253,
+          "end": 254,
+          "row": "Mill",
+          "group": "",
+          "metric": "Stops",
+          "value": "5",
+          "unit": "",
+          "context": "1 part over 5 stops. W"
+        },
+        {
+          "ref": "4:9",
+          "shape": 4,
+          "start": 183,
+          "end": 185,
+          "row": "Mill",
+          "group": "",
+          "metric": "Downtime (min)",
+          "value": "86",
+          "unit": "min",
+          "context": "was down for 86 min in t"
+        },
+        {
+          "ref": "4:10",
+          "shape": 4,
+          "start": 221,
+          "end": 223,
+          "row": "Mill",
+          "group": "",
+          "metric": "Longest stop (min)",
+          "value": "37",
+          "unit": "min",
+          "context": "est stop was 37 min. We"
+        },
+        {
+          "ref": "4:11",
+          "shape": 4,
+          "start": 241,
+          "end": 242,
+          "row": "Mill",
+          "group": "",
+          "metric": "Parts replaced",
+          "value": "1",
+          "unit": "",
+          "context": "We replaced 1 part ove"
+        },
+        {
+          "ref": "4:14",
+          "shape": 4,
+          "start": 302,
+          "end": 303,
+          "row": "Washer",
+          "group": "",
+          "metric": "Stops",
+          "value": "3",
+          "unit": "",
+          "context": "f 11 min and 3 stops to"
+        },
+        {
+          "ref": "4:15",
+          "shape": 4,
+          "start": 319,
+          "end": 321,
+          "row": "Washer",
+          "group": "",
+          "metric": "Downtime (min)",
+          "value": "21",
+          "unit": "min",
+          "context": "ops totaling 21 min, wit"
+        },
+        {
+          "ref": "4:13",
+          "shape": 4,
+          "start": 291,
+          "end": 293,
+          "row": "Washer",
+          "group": "",
+          "metric": "Longest stop (min)",
+          "value": "11",
+          "unit": "min",
+          "context": "gest stop of 11 min and"
+        },
+        {
+          "ref": "4:16",
+          "shape": 4,
+          "start": 332,
+          "end": 333,
+          "row": "Washer",
+          "group": "",
+          "metric": "Parts replaced",
+          "value": "0",
+          "unit": "",
+          "context": "21 min, with 0 parts re"
+        },
+        {
+          "ref": "4:17",
+          "shape": 4,
+          "start": 369,
+          "end": 370,
+          "row": "Assembly robot",
+          "group": "",
+          "metric": "Stops",
+          "value": "6",
+          "unit": "",
+          "context": "ly robot had 6 stops to"
+        },
+        {
+          "ref": "4:18",
+          "shape": 4,
+          "start": 386,
+          "end": 388,
+          "row": "Assembly robot",
+          "group": "",
+          "metric": "Downtime (min)",
+          "value": "63",
+          "unit": "min",
+          "context": "ops totaling 63 min and"
+        },
+        {
+          "ref": "4:20",
+          "shape": 4,
+          "start": 437,
+          "end": 439,
+          "row": "Assembly robot",
+          "group": "",
+          "metric": "Longest stop (min)",
+          "value": "20",
+          "unit": "min",
+          "context": "est stop was 20 min.\nVis"
+        },
+        {
+          "ref": "4:19",
+          "shape": 4,
+          "start": 404,
+          "end": 405,
+          "row": "Assembly robot",
+          "group": "",
+          "metric": "Parts replaced",
+          "value": "1",
+          "unit": "",
+          "context": "n and needed 1 new part"
+        },
+        {
+          "ref": "4:22",
+          "shape": 4,
+          "start": 493,
+          "end": 494,
+          "row": "Vision system",
+          "group": "",
+          "metric": "Stops",
+          "value": "9",
+          "unit": "",
+          "context": "32 min. Its 9 stops to"
+        },
+        {
+          "ref": "4:23",
+          "shape": 4,
+          "start": 509,
+          "end": 512,
+          "row": "Vision system",
+          "group": "",
+          "metric": "Downtime (min)",
+          "value": "115",
+          "unit": "min",
+          "context": "tops totaled 115 min, wit"
+        },
+        {
+          "ref": "4:21",
+          "shape": 4,
+          "start": 481,
+          "end": 483,
+          "row": "Vision system",
+          "group": "",
+          "metric": "Longest stop (min)",
+          "value": "32",
+          "unit": "min",
+          "context": "gest stop of 32 min. Its"
+        },
+        {
+          "ref": "4:24",
+          "shape": 4,
+          "start": 523,
+          "end": 524,
+          "row": "Vision system",
+          "group": "",
+          "metric": "Parts replaced",
+          "value": "0",
+          "unit": "",
+          "context": "15 min, with 0 parts re"
+        },
+        {
+          "ref": "4:28",
+          "shape": 4,
+          "start": 633,
+          "end": 634,
+          "row": "Packer",
+          "group": "",
+          "metric": "Stops",
+          "value": "4",
+          "unit": "",
+          "context": "10 min over 4 stops."
+        },
+        {
+          "ref": "4:26",
+          "shape": 4,
+          "start": 583,
+          "end": 585,
+          "row": "Packer",
+          "group": "",
+          "metric": "Downtime (min)",
+          "value": "28",
+          "unit": "min",
+          "context": "was down for 28 min in t"
+        },
+        {
+          "ref": "4:27",
+          "shape": 4,
+          "start": 621,
+          "end": 623,
+          "row": "Packer",
+          "group": "",
+          "metric": "Longest stop (min)",
+          "value": "10",
+          "unit": "min",
+          "context": "est stop was 10 min over"
+        },
+        {
+          "ref": "4:25",
+          "shape": 4,
+          "start": 555,
+          "end": 556,
+          "row": "Packer",
+          "group": "",
+          "metric": "Parts replaced",
+          "value": "1",
+          "unit": "",
+          "context": "acker needed 1 new part"
+        }
+      ],
+      "initial": 0
+    }
+  ]
+}
