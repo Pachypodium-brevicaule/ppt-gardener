@@ -23,7 +23,7 @@ No installation or file upload. Switch between **Original**, **Layout** and **In
 
 **Slide 1** starts with nine overlapping exhibition photos. After alignment, only the photo area becomes a gallery. Choose a thumbnail or use the arrows. The text beside it stays in place.
 
-**Slide 2** starts with maintenance notes. The agent maps 28 values into an editable table. In the interactive copy, select **Mill** and **Vision system**. All seven rows remain visible. The table shows a **29-minute difference** between 86 and 115 minutes of total downtime. Clicking any cell selects its row. The metric stays on **Downtime**, even when you click a cell in **Longest stop**. A third selection replaces the oldest one.
+**How do I compare rows in PowerPoint?** Slide 2 starts with maintenance notes. The agent maps 28 values into an editable table. In the interactive copy, select **Mill** and **Vision system**. All seven rows remain visible. The table shows a **29-minute difference** between 86 and 115 minutes of total downtime. Clicking any cell selects its row. The metric stays on **Downtime**, even when you click a cell in **Longest stop**. A third selection replaces the oldest one.
 
 ![All seven machines remain visible when the mill and vision system are selected.](media/compare.png)
 

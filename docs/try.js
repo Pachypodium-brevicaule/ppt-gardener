@@ -10,9 +10,23 @@ function route() {
 for (const [index, page] of pages.entries()) {
   const still = page.querySelector('.paper')
   const frame = page.querySelector('iframe')
+  const hint = page.querySelector('.lead p')
+  hint.setAttribute('aria-live', 'polite')
+  const instructions = {
+    active: hint.textContent,
+    rough: index
+      ? (ko ? '7대의 기록이 줄글에 섞여 있습니다. 02 정렬을 눌러 같은 수치를 표로 확인하세요.' : 'Seven machines are described in prose. Choose 02 Layout to see the same figures in a table.')
+      : (ko ? '현장 사진 9장이 서로 겹쳐 있습니다. 02 정렬을 눌러 한눈에 보세요.' : 'Nine photos overlap on the original slide. Choose 02 Layout to see the full set.'),
+    structured: index
+      ? (ko ? '28개 수치를 편집 가능한 표에 정리했습니다. 두 설비의 정지 시간을 비교하려면 03 HTML을 선택하세요.' : 'All 28 figures now fit in an editable table. Choose 03 Interactive to compare total downtime.')
+      : (ko ? '사진 9장을 3×3으로 정리했습니다. 한 장씩 넘기려면 03 HTML을 선택하세요.' : 'Nine photos now fit in a 3 × 3 grid. Choose 03 Interactive to browse the gallery.')
+  }
   const steps = page.querySelectorAll('[data-step]')
   for (const button of steps) button.addEventListener('click',() => {
     const step = button.dataset.step
+    const mobileTable = index && step!=='active' && window.matchMedia('(max-width:720px)').matches
+    hint.textContent = instructions[step] + (mobileTable ? (ko ? ' 좌우로 밀어서 보세요.' : ' Swipe sideways to read.') : '')
+    still.scrollLeft = 0
     for (const node of steps) node.setAttribute('aria-pressed',String(node===button))
     still.hidden = step === 'active'
     frame.hidden = !still.hidden
