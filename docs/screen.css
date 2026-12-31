@@ -64,7 +64,18 @@ footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-
 }
 @media(max-width:370px){small{display:none}.steps button{font-size:13px}}
 
-@media(max-width:720px){
- #compare .paper{width:100%;height:100%;overflow-x:auto;overflow-y:hidden;transform:none;top:auto}
- #compare .paper img{position:relative;width:1083px;left:-47px;top:-130px;max-width:none}
+
+.narrow{display:none}
+@media(max-width:830px){
+ #compare .paper{width:100%;height:100%;transform:none;top:auto}
+ #compare .paper img,.paper[data-step=rough] table,.paper[data-step=structured] .original-notes{display:none}
+ .narrow{display:block;height:100%;color:#222628;font-family:Arial,sans-serif}
+ .original-notes{height:100%;overflow-y:auto;padding:14px}
+ .original-notes p{font-size:15px;line-height:1.4;margin:0 0 14px}
+ .narrow table{border-spacing:0;table-layout:fixed;width:100%;height:100%;font-size:clamp(12px,2.6vw,16px)}
+ .narrow thead{background:#252a2c;color:#fff}
+ .narrow tr{height:12.5%}
+ .narrow :is(td,th){text-align:right;padding:4px 5px;line-height:1.15;border-bottom:1px solid #cfd4d6}
+ .narrow th:first-child{text-align:left;width:27%}
+ .narrow th:nth-child(2){width:13%}
 }

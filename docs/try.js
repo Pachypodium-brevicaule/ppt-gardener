@@ -24,9 +24,8 @@ for (const [index, page] of pages.entries()) {
   const steps = page.querySelectorAll('[data-step]')
   for (const button of steps) button.addEventListener('click',() => {
     const step = button.dataset.step
-    const mobileTable = index && step!=='active' && window.matchMedia('(max-width:720px)').matches
-    hint.textContent = instructions[step] + (mobileTable ? (ko ? ' 좌우로 밀어서 보세요.' : ' Swipe sideways to read.') : '')
-    still.scrollLeft = 0
+    still.dataset.step = step
+    hint.textContent = instructions[step]
     for (const node of steps) node.setAttribute('aria-pressed',String(node===button))
     still.hidden = step === 'active'
     frame.hidden = !still.hidden
