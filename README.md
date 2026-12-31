@@ -20,6 +20,12 @@ Switch between **Original**, **Layout** and **Interactive HTML** in your browser
 
 **[Public beta · v0.1.0-beta.1](https://github.com/Pachypodium-brevicaule/ppt-gardener/releases/tag/v0.1.0-beta.1)** — Start with a copy. HTML playback depends on your Office version and organization policy. The video uses a reconstructed PowerPoint window and browser captures of the actual HTML.
 
+## Can an AI agent fill a blank part of my slide?
+
+Draw a rectangle and put a request like `[Show how astronauts move forward in a space station]` inside it. Ask the agent to fill that box. PPT Gardener reads the actual position, embeds a working HTML activity and keeps the surrounding PowerPoint objects editable.
+
+The `fill` command recognizes a wall-push experiment and a rocket game offline. For a different subject, the agent authors a new local component and tests it before placement. [Try the editable lessons and commands](examples/requests/README.md) or read the [agent workflow](ppt-gardener/references/prompt-boxes.md). Use the current source for this feature. The original beta.1 ZIP predates it.
+
 ## How do I clean up a PowerPoint and keep the original design?
 
 [Original PowerPoint](examples/before.pptx) → [Editable layout](examples/after.assets/structured.pptx) → [Interactive PowerPoint](examples/after.pptx)

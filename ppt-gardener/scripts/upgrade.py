@@ -124,6 +124,11 @@ def capture(app,html,r,static=False,parts=None):
         page.set_content(html,wait_until='load')
         page.evaluate('document.fonts.ready')
         page.evaluate('Promise.all([...document.images].map(i => i.decode()))')
+        if r['kind']=='prompt':
+            from prompt_boxes import exercise
+            verified=exercise(page,r,html)
+            require(not errors,'Runtime error '+str(errors))
+            return verified
         if 'compare_column' in r:
             from compare import exercise
             require(not static,'Comparison requires interactive output')
@@ -156,6 +161,9 @@ def capture(app,html,r,static=False,parts=None):
     finally: ctx.close()
 
 def build_html(r,parts):
+    if r['kind']=='prompt':
+        from prompt_boxes import render as render_prompt
+        return render_prompt(r)
     if 'compare_column' in r:
         from compare import render_compare
         return render_compare(r)
@@ -220,6 +228,9 @@ def convert(args,parts,report,recovered=None):
         report['regions']=[r for r in report['regions'] if 'shape' in r]
         require(report['regions'],'No region passed the quality checks. '+str(report['skipped'][-3:]))
         report.update(template_version=VERSION,checks=['source values','geometry','control size','contrast on solid backgrounds','other slide content','package links'])
+        if report.get('prompt_boxes'):
+            report['checks']=['request shape','exact bounds','click and visible change at two sizes',
+                              'other slide content','package links']
         candidate=tmp/'converted.pptx'
         save(result,candidate)
         report['package']=validate(parts,read(candidate),report['regions'])
@@ -238,6 +249,15 @@ def main():
     with suppress(AttributeError): sys.stdout.reconfigure(encoding='utf-8')
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='action',required=True)
+    fill=sub.add_parser('fill',help='Replace [description] boxes with local interactive HTML')
+    fill.add_argument('input',type=Path)
+    fill.add_argument('-o','--output',required=True,type=Path)
+    fill.add_argument('--expect',help='Only transform the inspected version')
+    fill.add_argument('--only',help='Comma-separated request keys from inspect')
+    fill.add_argument('--spec',type=Path,help='Source-bound agent widget specification')
+    fill.add_argument('--reviewed-html',action='store_true',help='Execute only personally reviewed local HTML')
+    fill.add_argument('--converter')
+    fill.set_defaults(mode='interactive',style='auto',include_focus=False,focus_year=None)
     scan_cmd=sub.add_parser('scan',help='Export local text, photo IDs and numbered source tokens')
     scan_cmd.add_argument('input',type=Path)
     scan_cmd.add_argument('-o','--output',required=True,type=Path)
@@ -272,6 +292,11 @@ def main():
     if getattr(args,'expect',None):
         require(sha==args.expect.lower(),'Source changed. Inspect again before selecting regions.')
     parts=read(BytesIO(raw))
+    if args.action=='fill':
+        from prompt_boxes import prepare
+        result=convert(args,parts,prepare(args,parts,sha))
+        print(json.dumps(result,indent=2,ensure_ascii=False))
+        return
     if args.action=='scan':
         from source_plan import scan
         info=scan(parts,sha)
@@ -306,6 +331,10 @@ def main():
         selected,policy,counts=activation.preview(parts,report,proposals,args.active)
         if args.summary:report=brief(report)
         else:activation.recolor(parts,report['regions'],args.style)
+        from prompt_boxes import scan as requests
+        boxes=requests(parts)
+        if boxes:
+            report['prompt_boxes']=[{k:v for k,v in b.items() if k!='prompt'} for b in boxes] if args.summary else boxes
         report.update(activation=policy,levels=counts,
                       layouts=[layout.summary(q) if args.summary else q for q in selected])
     elif recovered or args.only or args.include_focus or args.focus_year:

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우주 정거장에서 벽 밀기</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#122638;color:#132d40;font-family:"Segoe UI","Malgun Gothic",sans-serif;display:flex;flex-direction:column;letter-spacing:-.03em;font-size:clamp(12px,1.7vw,24px)}
+main{position:relative;flex:1;min-height:0}
+main svg,canvas{position:absolute;width:100%;height:100%;inset:0}
+#caption{position:absolute;inset:0 24% auto;height:13.8%;display:grid;place-items:center;font-size:clamp(11px,min(1.88vw,4.9vh),30px);font-weight:700;color:#fafbf8;letter-spacing:-.025em;white-space:nowrap}
+footer{height:clamp(48px,min(8.5vw,21vh),128px);background:#f6f8f6;display:flex;align-items:center;padding:0 2.15vw;gap:1.1vw;white-space:nowrap}
+button{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;letter-spacing:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:.68vw;border-radius:.85vw;height:63%;padding:0 1.45vw;touch-action:manipulation}
+button:focus-visible{outline:3px solid #d88800;outline-offset:2px}
+button svg{width:1.2em;height:1.2em}
+button:disabled{cursor:default}
+#push{background:#007971;color:#fff;min-width:14vw;font-size:1.13em}
+#push:hover:enabled{background:#00605e}
+#push:disabled{background:#37626a}
+#reset{border:1px solid #b1c7c9;background:white;padding:0 1vw}
+#reset:hover{background:#d8edef}
+#power{display:flex;background:#e0e8e9;height:56%;align-items:center;border-radius:.8vw;padding:.34vw}
+#power button{height:100%;padding:0 1.18vw;font-size:.91em;border-radius:.53vw;color:#526578}
+#power button[aria-pressed="true"]{background:white;color:#056862;box-shadow:0 1px 4px #0b3a4935}
+#power button[aria-pressed="false"]:hover:enabled{background:#ebf2f4}
+#power button[aria-pressed="false"]:disabled{opacity:.61}
+#label{font-weight:650;margin-left:1.25vw}
+#meter{font-weight:650;margin-left:auto;display:grid;grid-template-columns:auto auto;column-gap:1.05vw;align-items:baseline;line-height:1.15;text-align:right}
+#value{font-weight:750;font-variant-numeric:tabular-nums;font-size:1.53em;color:#006d6a;letter-spacing:-.028em;white-space:nowrap}
+#note{grid-column:1/3;font-weight:500;color:#536875;font-size:.81em;margin-top:.36vw}
+@media(max-width:680px){#reset span,#label{display:none}#reset{width:6.6vw}footer{gap:1.55vw}#power button{padding:0 1.35vw}#push{min-width:16.2vw}#note{font-size:10px}#caption{font-size:clamp(9px,1.98vw,13px)}}
+@media(max-width:475px){#meter>span:first-child{display:none}#note{font-size:9px}body{font-size:10px}#push{font-size:11px}}
+</style>
+<body data-state="ready">
+<main>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg viewBox="0 0 1120 360" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#eef4ef"/><stop offset=".5" stop-color="#b8cbd2"/><stop offset="1" stop-color="#809eab"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#496473"/><stop offset=".24" stop-color="#c7dadd"/><stop offset=".84" stop-color="#e7eeec"/><stop offset="1" stop-color="#7796a5"/></linearGradient>
+<linearGradient id="rod"><stop stop-color="#8e531e"/><stop offset=".4" stop-color="#ffe498"/><stop offset=".66" stop-color="#efaa40"/><stop offset="1" stop-color="#b36e27"/></linearGradient>
+<path id="pane" d="M72 108 Q72 95 82 86 L103 65 Q112 56 127 56 H299 Q316 56 325 65 L347 87 Q356 96 356 108 V265 Q356 278 346 288 L325 309 Q316 318 301 318 H126 Q113 318 104 309 L82 287 Q72 279 72 264Z"/>
+<path id="center" d="M400 108 Q400 95 410 85 L430 65 Q439 56 453 56 H667 Q681 56 690 65 L710 85 Q720 95 720 108 V265 Q720 278 710 288 L690 309 Q681 318 667 318 H453 Q439 318 430 309 L410 288 Q400 278 400 265Z"/>
+<g id="panes"><use href="#pane"/><use href="#center"/><use href="#pane" x="692"/></g>
+<mask id="windows"><path fill="white" d="M0 0h1120v360H0z"/><use href="#panes" fill="black"/></mask>
+<g id="divider" stroke="#183444" stroke-width="3">
+<rect x="-11" y="75" width="22" height="225" rx="10" fill="#53707c"/>
+<rect x="-6" y="96" width="12" height="58" rx="5" fill="#233f4d"/>
+<path d="M-3 104 V141" stroke="#a6e7df" stroke-width="5" stroke-linecap="round"/>
+<rect x="-8" y="168" width="16" height="102" rx="5" fill="#233e4b"/>
+<rect x="-6" y="174" width="12" height="89" rx="5" fill="url(#rod)"/>
+<path d="M-9 183H9M-9 254H9" stroke="#53717f" stroke-width="6"/>
+<circle cy="63" r="4" fill="#839ea9"/><circle cy="312" r="4" fill="#839ea9"/>
+</g>
+<g id="wall" stroke="#132c3f" stroke-width="3">
+<path d="M0 0H39L59 70V296L35 360H0" fill="#425f70"/>
+<path d="M0 0H30L45 63V308L27 360H0" fill="url(#edge)"/>
+<rect x="34" y="69" width="30" height="235" rx="10" fill="#213948"/>
+<rect x="40" y="84" width="25" height="205" rx="9" fill="url(#rod)"/>
+<path d="M0 29L31 50V98L0 109M0 247L31 268V316L0 327" fill="#7893a0"/>
+<path d="M8 129H22 M8 141H22 M8 153H22 M8 165H22 M8 177H22 M8 189H22 M8 201H22 M8 213H22 M8 225H22" stroke-width="5"/>
+<path d="M38 98H58M38 278H58" stroke="#496b79" stroke-width="12"/>
+<path d="M52 113V263" stroke="#ffdd87" stroke-width="2"/>
+<path d="M49 103L95 56H177V37H41Z" fill="#8da6b1"/>
+<path d="M60 76L78 58H101L83 76Z" fill="#f0b554" stroke="none"/>
+<path d="M38 32H239L254 19H78Z" fill="#2d4757"/>
+<path d="M78 26H225" stroke="#b4eae8" stroke-width="5" stroke-linecap="round"/>
+<path d="M107 346H273M292 346H331" stroke="#304d60" stroke-width="13" stroke-linecap="round"/>
+<path d="M108 344H273" stroke="#d9f8f2" stroke-width="5" stroke-linecap="round"/>
+</g>
+</defs>
+<path d="M0 0h1120v360H0z" mask="url(#windows)" fill="url(#metal)"/>
+<use href="#panes" fill="none" stroke="#486572" stroke-width="23"/>
+<use href="#panes" fill="none" stroke="#b2c5c9" stroke-width="17"/>
+<use href="#panes" fill="none" stroke="#10293b" stroke-width="12"/>
+<path d="M0 0H1120V39H0z" fill="#405b6a"/>
+<path fill="#142e40" d="M235 0H885L841 51H279Z"/>
+<path d="M265 14L283 34M278 14L296 34M855 14L837 34M842 14L824 34" stroke="#55c5b9" stroke-width="5"/>
+<use href="#divider" x="378"/><use href="#divider" x="742"/>
+<path d="M0 333H1120M0 359H1120" stroke="#203747" stroke-width="6"/>
+<g id="ticks"></g>
+<use href="#wall"/><use href="#wall" transform="translate(1120) scale(-1 1)"/>
+</svg>
+<svg id="world" viewBox="0 0 1120 360" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sleeve" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-17" y2="17"><stop stop-color="#fffef5"/><stop offset=".53" stop-color="#e9f0ef"/><stop offset="1" stop-color="#98b5c2"/></linearGradient>
+<linearGradient id="suit" x2=".25" y2="1"><stop stop-color="#fffef3"/><stop offset=".6" stop-color="#eff4ee"/><stop offset="1" stop-color="#90acbb"/></linearGradient>
+<linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#4789a2"/><stop offset=".44" stop-color="#1b425d"/><stop offset="1" stop-color="#07152c"/></linearGradient>
+<g id="boot" stroke-linejoin="round">
+<path d="M-15 -24H-3 Q8 -24 10 -12 L15 7 Q16 17 5 20L-15 19Z" fill="url(#suit)"/>
+<rect x="-21" y="-26" width="10" height="48" rx="4" fill="#465e70"/>
+<path d="M-19 -17H-12M-19 -8H-12M-19 1H-12M-19 10H-12" stroke-width="2"/>
+<path d="M-7 -10L10 -12M-7 -2L10 -4" stroke-width="3" stroke="#4c6b7f"/>
+</g>
+<g id="hand">
+<path d="M-6 9L-10 -4L-8 -21 Q-6 -27 -2 -23 L-1 -12 L3 -28 Q6 -32 9 -29 Q15 -27 17 -20 V3 Q16 13 5 13Z" fill="url(#suit)" stroke-width="3.3"/>
+<path d="M5 -14L9 -27M10 -11L14 -22" stroke-width="1.6"/>
+</g>
+</defs>
+<g id="trail"></g>
+<g id="pilot" stroke="#102639" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+<g id="farLeg"></g>
+<g id="farArm"></g>
+<g transform="rotate(28)">
+<rect x="-54" y="-86" width="48" height="81" rx="11" fill="#829eac"/>
+<rect x="-53" y="-77" width="15" height="47" rx="3" fill="#bcd0d8"/>
+<path d="M-52 -71H-41M-52 -63H-41M-52 -55H-41" stroke-width="3"/>
+<rect x="-51" y="-23" width="12" height="7" rx="2" fill="#efac45" stroke-width="2"/>
+<path d="M-33 -53 Q-33 -72 -13 -76 H15 Q35 -76 34 -52L31 -18L34 -4 Q31 15 11 19L-14 17 Q-35 10 -35 -8Z" fill="url(#suit)"/>
+<rect x="-33" y="-23" width="65" height="13" rx="5" fill="#4c6980"/>
+<rect x="3" y="-26" width="19" height="18" rx="3" fill="#e5ab4f" stroke-width="3"/>
+<rect x="4" y="-62" width="29" height="31" rx="5" fill="#95adb7" stroke-width="3"/>
+<path d="M11 -54H25M11 -47H18" stroke-width="4"/>
+<circle cx="26" cy="-46" r="2.5" fill="#eee488" stroke="none"/>
+<rect x="-35" y="-86" width="71" height="17" rx="8" fill="#436277"/>
+<path d="M-31 -75H31" stroke="#a7cad2" stroke-width="3"/>
+</g>
+<g transform="translate(53 -103) rotate(15)">
+<path d="M-47 1 C-49 -29 -30 -49 -1 -49 Q39 -49 46 -14 Q53 23 26 36 Q15 43 -7 42 Q-43 39 -47 1Z" fill="url(#suit)"/>
+<path d="M-35 -30Q-20 -45 0 -44" fill="none" stroke="white" stroke-width="4"/>
+<path d="M-20 -14 Q-11 -35 16 -36 Q44 -36 50 -12 Q55 19 34 28 Q16 35 -5 26 Q-27 16 -20 -14Z" fill="#eeb255"/>
+<path d="M-15 -12 Q-9 -29 17 -30 Q41 -31 45 -10 Q49 15 31 23 Q14 29 -1 21 Q-19 13 -15 -12Z" fill="url(#glass)" stroke-width="3"/>
+<path d="M-10 6 Q14 -4 44 3 Q41 19 26 22 Q2 24 -10 6" fill="#36647c" stroke="none"/>
+<path d="M-10 6 Q14 -4 44 3" fill="none" stroke="#82d3d7" stroke-width="2"/>
+<path d="M-7 -11Q0 -23 15 -23" stroke="#f1ffff" stroke-width="6" fill="none"/>
+<circle cx="25" cy="-22" r="3" fill="#e2fcff" stroke="none"/>
+<rect x="-45" y="-14" width="22" height="31" rx="9" fill="#b7cbd2"/>
+<rect x="-41" y="-7" width="12" height="17" rx="5" fill="#577688" stroke-width="2"/>
+</g>
+<g id="nearLeg"></g>
+<g id="nearArm"></g>
+</g>
+<g id="vector" fill="#ffcd65" stroke="#10263b" stroke-width="3.5" stroke-linejoin="round"></g>
+</svg>
+<div id="caption" role="status"></div>
+</main>
+<footer>
+<button id="push"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5L11 12L4 19M13 5L20 12L13 19"/></svg><span></span></button>
+<button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4V10H9M3.5 10A8.5 8.5 0 1 1 5 17"/></svg><span></span></button>
+<div id="label"></div>
+<div id="power" role="group"><button></button><button></button><button></button></div>
+<div id="meter"><span id="speed"></span><span id="value"></span><span id="note"></span></div>
+</footer>
+<script>
+(function(){
+'use strict';
+const en=document.documentElement.lang==='en';
+const $=id=>document.getElementById(id);
+const txt=(ko,eng)=>en?eng:ko;
+const levels=Array.from($('power').children);
+$('label').textContent=txt('미는 힘','Push force');
+$('power').setAttribute('aria-label',$('label').textContent);
+$('reset').lastElementChild.textContent=txt('처음으로','Reset');
+$('reset').setAttribute('aria-label',$('reset').lastElementChild.textContent);
+$('speed').textContent=txt('속력','Speed');
+$('note').textContent=txt('공기 저항은 무시합니다','Air resistance ignored');
+if(en)document.title='Pushing off in a space station';
+const status={
+ ready:txt('발로 벽을 밀면 어떻게 움직일까요?','What happens when you push off the wall?'),
+ push:txt('벽이 발을 오른쪽으로 밀어 줘요','The wall pushes your feet to the right.'),
+ glide:txt('발을 떼어도 같은 속력으로 나아가요','You keep moving at a constant speed.'),
+ catch:txt('손으로 벽을 짚어 속력을 줄여요','Your hands press on the wall to slow you down.'),
+ stopped:txt('반대편 벽을 짚고 멈췄어요','The opposite wall brought you to a stop.')
+};
+function sky(){
+ const canvas=$('sky'),box=canvas.getBoundingClientRect();
+ if(box.width<1||box.height<1)return;
+ const scale=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(box.width*scale);canvas.height=Math.round(box.height*scale);
+ const c=canvas.getContext('2d');
+ c.scale(canvas.width/1120,canvas.height/360);
+ const grad=c.createLinearGradient(0,38,0,320);
+ grad.addColorStop(0,'#09162e');grad.addColorStop(.69,'#133955');grad.addColorStop(1,'#1a7290');
+ c.fillStyle=grad;c.fillRect(0,0,1120,360);
+ let seed=222;
+ function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+ function path(d,color){c.fillStyle=color;c.fill(new Path2D(d))}
+ for(let i=0;i<401;i++){
+  const x=rand()*1120,y=rand()*300,r=rand()**4*1.35+.35;
+  c.fillStyle='rgba(221,246,252,'+(.24+rand()*.66)+')';
+  c.beginPath();c.arc(x,y,r,0,7);c.fill();
+  if(r>1.55){c.save();c.translate(x,y);path('M-5 0L-1 -1L0 -6L1 -1L5 0L1 1L0 6L-1 1Z','#c7eaf9');c.restore()}
+ }
+ // A single bright planetary limb continues through all three windows.
+ const arc=new Path2D('M-80 432 Q540 120 1250 168 L1250 410H-80Z');
+ c.shadowColor='#59d7fa';c.shadowBlur=30*scale;c.strokeStyle='#2f87be';c.lineWidth=14;c.stroke(arc);
+ c.shadowBlur=9*scale;c.strokeStyle='#7be1f8';c.lineWidth=8;c.stroke(arc);
+ c.shadowBlur=0;c.strokeStyle='#dcffff';c.lineWidth=4;c.stroke(arc);
+ c.save();c.clip(arc);
+ const sea=c.createLinearGradient(0,143,40,355);
+ sea.addColorStop(0,'#4ebcd8');sea.addColorStop(.4,'#2381a5');sea.addColorStop(1,'#134767');
+ c.fillStyle=sea;c.fill(arc);
+ function ribbon(x,y,w,h,fill){
+  c.save();c.translate(x,y);c.rotate(-.4+.00035*x);
+  c.beginPath();c.moveTo(0,0);
+  for(let i=1;i<=32;i++){let a=i/32;c.lineTo(a*w,Math.sin(a*3.14)*h*(.25+rand())+(Math.sin(a*7)*h*.35))}
+  for(let i=31;i>=0;i--){let a=i/32;c.lineTo(a*w,-Math.sin(a*3.14)*h*rand()*.83+Math.sin(a*7)*h*.35)}
+  c.fillStyle=fill;c.fill();c.restore()
+ }
+ for(let i=0;i<150;i++)ribbon(rand()*1120,rand()*180+160,15+rand()*155,1+rand()*7,'#71d8d936');
+ for(let i=0;i<28;i++){
+  const x=rand()*1110-80,y=rand()*170+158;
+  ribbon(x,y,190,9,'#c5f3e96e');
+  for(let k=0;k<14;k++){
+   const d=rand()*160;
+   ribbon(x+d,y+(.00035*x-.4)*d+rand()*19-10,rand()*90,rand()*4+.45,'#e3ffff94');
+  }
+ }
+ c.restore();
+}
+// Each limb has two rigid sections. Solve the bend from its two endpoints.
+function limb(id,arm,near){
+ const el=$(id),outer=arm?30:39,ink='#102639';
+ const accent=near?'#edae42':'#58adac';
+ let html='';
+ for(let i=0;i<2;i++){
+  const w=outer-3*i;
+  html+='<g><path stroke="'+ink+'" stroke-width="'+(w+7)+'"/><path stroke="'+(near?'url(#sleeve)':'#adc2cc')+'" stroke-width="'+w+'"/><path stroke="'+(i?'#435f70':accent)+'" stroke-width="'+(w+1)+'" stroke-linecap="butt"/><path stroke="'+(near?'#7897a8':'#668395')+'" stroke-width="2" fill="none"/></g>';
+ }
+ html+='<use href="#'+(arm?'hand':'boot')+'"/>';
+ el.innerHTML=html;
+ return function(x,y,u,v){
+  const dx=u-x,dy=v-y,len=Math.hypot(dx,dy),s=arm?61:65;
+  const z=Math.sqrt(Math.max(0,s*s-len*len/4))/len*(arm?1:near?-1:1);
+  const j=(x+u)/2-dy*z,k=(y+v)/2+dx*z;
+  function bone(i,x,y,u,v){
+   const group=el.children[i],n=Math.hypot(u-x,v-y),w=(outer-3*i)*.4;
+   group.setAttribute('transform','translate('+x+' '+y+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')');
+   const a=group.children;
+   a[0].setAttribute('d','M0 0H'+n);a[1].setAttribute('d','M0 0H'+n);
+   a[2].setAttribute('d','M'+(i?n-18:15)+' 0h'+(i?12:9));
+   a[3].setAttribute('d','M'+(i?9:n-15)+' '+(-w)+'l3 '+w+'l-3 '+w);
+  }
+  bone(0,x,y,j,k);bone(1,j,k,u,v);
+  el.lastElementChild.setAttribute('transform','translate('+u+' '+v+')');
+ };
+}
+const legs=[limb('farLeg',false,false),limb('nearLeg',false,true)];
+const arms=[limb('farArm',true,false),limb('nearArm',true,true)];
+for(let j=0;j<=40;j++){
+ const h=j%5?6:14;
+ $('ticks').insertAdjacentHTML('beforeend','<path d="M'+(400+j*8)+' 337v'+h+'" stroke="#345366" stroke-width="2"/>');
+}
+const knobs=[.7,1,1.35],dragFreeTime=3.45,depart=.35,brake=.23;
+let power=1,frame=0,playing=false,phase='',time=0,sx=1,sy=1;
+function resize(){
+ const box=$('world').getBoundingClientRect(),ratio=box.width/Math.max(1,box.height)*360/1120;
+ sx=Math.min(1.15,1/ratio);sy=sx*ratio;
+ sky();draw(time);
+}
+function draw(t){
+ time=t;
+ const speed=knobs[power],t0=depart,t1=t0/2+(dragFreeTime+t0/2)/speed,stopTime=brake/speed,t2=t1+stopTime;
+ const state=t<=0?'ready':t<t0?'push':t<t1?'glide':t<t2?'catch':'stopped';
+ const accel=Math.min(1,t/t0),finish=Math.max(0,Math.min(1,(t-t1)/stopTime));
+ const vel=speed*accel*(1-finish);
+ const x0=65+89*sx,x1=1055-162*sx;
+ const rate=(x1-x0)/(t1-t0/2);
+ const x=x0+rate*(t0*accel*accel/2+Math.max(0,Math.min(t,t1)-t0)+stopTime*(finish-finish*finish/2));
+ const foot=68+rate*t0*accel*accel/(2*sx);
+ const reach=162-rate*stopTime*(finish-finish*finish/2)/sx;
+ const pilot=$('pilot');
+ pilot.setAttribute('transform','translate('+x+' 218) scale('+sx+' '+sy+')');
+ legs[0](-5,-1,-foot,-5);legs[1](2,1,-foot,55);
+ arms[0](49,-49,reach-17,-43);arms[1](12,-39,reach-17,13);
+ let trace='';
+ for(let j=1;j<=Math.floor((t1-t0)*2);j++){
+  const point=x0+rate*(t0/2+j*.5);
+  if(x-point>115*sx)trace+='<circle cx="'+point+'" cy="179" r="4.5" fill="#fecc69" stroke="#152e45" stroke-width="2"/>';
+ }
+ $('trail').innerHTML=trace;
+ const length=74*speed;
+ const arrowX=x+112*sx+length<1048?x+112*sx:x-42*sx-length;
+ $('vector').innerHTML=state==='glide'?'<path transform="translate('+arrowX+' '+(218-110*sy)+') scale(1 '+sy+')" d="M0 -4H'+(length-21)+'V-13L'+length+' 0L'+(length-21)+' 13V4H0Z"/>':'';
+ $('value').textContent=vel.toFixed(2)+' m/s';
+ if(phase!==state){
+  phase=state;document.body.dataset.state=phase;
+  $('caption').textContent=status[phase];
+  const active=phase!=='ready'&&phase!=='stopped';
+  $('push').disabled=active;
+  $('push').lastElementChild.textContent=active?txt('이동 중','Moving'):phase==='stopped'?txt('다시 밀기','Replay'):txt('벽 밀기','Push off');
+  levels.forEach(b=>b.disabled=active);
+ }
+ return state;
+}
+function stop(){
+ cancelAnimationFrame(frame);playing=false;
+}
+function reset(){
+ stop();draw(0);
+}
+levels.forEach((button,i)=>{
+ button.textContent=txt(['약하게','보통','세게'][i],['Light','Medium','Strong'][i]);
+ button.setAttribute('aria-pressed',String(i===power));
+ button.addEventListener('click',()=>{
+  power=i;levels.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));reset();
+ });
+});
+$('reset').addEventListener('click',reset);
+$('push').addEventListener('click',()=>{
+ stop();const origin=performance.now();playing=true;
+ draw(.0001);
+ function tick(now){
+  if(!playing)return;
+  if(draw(Math.max(.0001,(now-origin)/1000))!=='stopped')frame=requestAnimationFrame(tick);
+  else playing=false;
+ }
+ frame=requestAnimationFrame(tick);
+});
+window.demoAt=function(seconds){
+ stop();return draw(Math.max(0,Number(seconds)||0));
+};
+window.addEventListener('resize',resize);
+resize();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노트 주문 금액 계산하기</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; display:grid; place-items:center; background:#fafbf9; color:#102d3a; font:500 16px/1.3 "Malgun Gothic","Apple SD Gothic Neo",sans-serif; font-variant-numeric:tabular-nums}
+main {width:min(100vw,250vh); aspect-ratio:2.5; display:grid; grid-template-columns:64% 36%; font-size:min(1vw,2.5vh)}
+section {background:#edf4f0; display:grid; grid-template-rows:5em 1fr auto; padding:1.75em 3em 3.1em}
+header, label, .counter, .row, button, #books, .book {display:flex; align-items:center}
+header,.row {justify-content:space-between}
+h1,h2,p {margin:0}
+h1,h2 {font-size:2.2em; font-weight:700; letter-spacing:-.055em}
+button,input {font:inherit; color:inherit; border:0; background:none; padding:0}
+button {justify-content:center; cursor:pointer; min-width:2em; touch-action:manipulation}
+button:disabled {opacity:.35; cursor:default}
+button:focus-visible,input:focus-visible {outline:.13em solid #bc5419; outline-offset:.07em}
+#reset {font-size:1.55em; font-weight:bold; color:#396461; gap:.38em; padding:.37em .55em; border-radius:.4em}
+#reset:hover {background:#dbeae3}
+#reset svg {height:1.18em; width:1.18em}
+#books {justify-content:center; padding-bottom:.8em; gap:1.25em}
+.book {flex-direction:column; gap:.7em; width:10.5em; min-width:0}
+.book svg {width:9.35em; height:11.35em}
+.book:nth-child(4n+1) svg {transform:rotate(-4deg)}
+.book:nth-child(4n+3) svg {transform:rotate(3deg)}
+.book b {color:#254f52; font-size:1.7em; white-space:nowrap}
+.book b.long {font-size:1.48em}
+.book b.wide {font-size:1.25em}
+.book text {font:bold 16px Arial,'Malgun Gothic',sans-serif; stroke:none; fill:#102d3a}
+.plus {color:#46736e; font:500 2.5em/1 Arial; padding-bottom:1em}
+#books p {font-size:2em; color:#396461}
+.controls {display:grid; grid-template-columns:1.22fr 5em 1fr; align-items:end}
+label {font-size:1.8em; font-weight:700; margin-bottom:.55em; gap:.5em; letter-spacing:-.04em}
+small {font-size:.8em; color:#456962; font-weight:500}
+.counter {border-radius:1em; border:.12em solid #b5ccc5; background:#fff; padding:.55em; gap:.3em; height:6.5em}
+.counter button {font:400 3em/1 Arial; min-width:0; width:1.7em; height:1.7em; background:#dcefe8; color:#155c55; border-radius:.24em; flex:none}
+.counter button:hover:enabled {background:#b9e3d4}
+.counter button:active:enabled {background:#156357; color:white}
+.counter:focus-within {border-color:#37746d}
+.counter:has([aria-invalid=true]) {border-color:#bc5419}
+input {font:bold 2.85em/1.4 "Segoe UI",Arial,sans-serif; min-width:0; width:100%; text-align:center; border-radius:.16em; letter-spacing:-.025em}
+input.long {font-size:2.43em}
+.times {text-align:center; color:#396461; font:400 3em/2.16 Arial}
+aside {position:relative; background:#113843; color:white; padding:3.85em 3em 3.4em 3.25em; display:flex; flex-direction:column; justify-content:space-between}
+aside::before {position:absolute; content:""; background:radial-gradient(circle at left, #edf4f0 .49em, transparent .52em) left center/100% 1.6em repeat-y; inset:0 auto 0 0; width:.6em}
+h2 {color:#b7e8d8; display:flex; align-items:center; gap:.45em}
+h2 svg {width:1.1em; height:1.1em}
+#formula {font-size:2.18em; font-weight:500; letter-spacing:-.02em; white-space:nowrap}
+#total {display:block; font:bold 5em/1.4 "Segoe UI","Malgun Gothic",sans-serif; letter-spacing:-.035em; margin-top:.13em; white-space:nowrap}
+#total.long {font-size:3.8em}
+#total .unit {font:700 .54em "Malgun Gothic",sans-serif; margin-left:.18em}
+.row {border-top:.14em dashed #699292; padding-top:2.35em; color:#b7e8d8; font-size:1em}
+.row span {font-size:1.65em; letter-spacing:-.04em}
+.row strong {color:#fff; font-size:2.1em; letter-spacing:-.03em}
+#message {font-size:1.8em; line-height:1.65; word-break:keep-all; color:#ffe0aa}
+@media (max-aspect-ratio: 6/5) {
+ main {width:min(100vw,92vh); grid-template-columns:100%; font-size:min(1.56vw,1.435vh); aspect-ratio:auto}
+ section {height:40em}
+ aside {height:29em}
+ aside::before {display:none}
+ #total.long {font-size:4.4em}
+}
+</style>
+</head>
+<body>
+<main>
+<section>
+<header>
+<h1>노트 주문서</h1>
+<button id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg>처음으로</button>
+</header>
+<div id="books" aria-hidden="true"></div>
+<div class="controls">
+<div>
+<label for="price">단가 <small>한 권 가격(원)</small></label>
+<div class="counter">
+<button type="button" id="cheaper" aria-label="단가 100원 내리기">−</button>
+<input id="price" value="1,200" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="message">
+<button type="button" id="dearer" aria-label="단가 100원 올리기">+</button>
+</div>
+</div>
+<span class="times" aria-hidden="true">×</span>
+<div>
+<label for="qty">수량 <small>권</small></label>
+<div class="counter">
+<button type="button" id="less" aria-label="한 권 빼기">−</button>
+<input id="qty" value="4" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="message">
+<button type="button" id="more" aria-label="한 권 더하기">+</button>
+</div>
+</div>
+</div>
+</section>
+<aside>
+<h2><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3l4 2 4-2 4 2 4-2v19l-4-2-4 2-4-2zM8 10h8m-8 5h5"/></svg>결제 금액</h2>
+<div aria-live="polite" aria-atomic="true">
+<p id="message" role="alert"></p>
+<p id="formula"></p>
+<output id="total" for="price qty"></output>
+</div>
+<div class="row"><span id="hint">한 권 더 사면</span><strong id="next"></strong></div>
+</aside>
+</main>
+<template id="notebook">
+<div class="book">
+<svg viewBox="0 0 104 126" fill="none" stroke="#244749" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<rect x="13" y="10" width="85" height="108" rx="6" fill="#244749" stroke="none" opacity=".13" transform="translate(2 5)"/>
+<rect x="11" y="8" width="85" height="110" rx="6" fill="#fffdf2"/>
+<path d="M22 113h68" stroke="#acbbb6" stroke-width="1.5"/>
+<rect x="11" y="3" width="85" height="106" rx="6" fill="currentColor"/>
+<path d="M25 5v102" stroke-width="1.5" opacity=".45"/>
+<path d="M74 109h11v15l-5.5-4-5.5 4z" fill="#e99962" stroke-width="1.7"/>
+<rect x="35" y="28" width="51" height="32" rx="3" fill="#fffdf2" stroke-width="1.6"/>
+<text x="60.5" y="50" text-anchor="middle"></text>
+<path class="lines" d="M43 39h35M43 48h23" stroke-width="1.6"/>
+<path d="M6 16h10M6 29h10M6 42h10M6 55h10M6 68h10M6 81h10M6 94h10" stroke-width="5"/>
+<path d="M6 16h10M6 29h10M6 42h10M6 55h10M6 68h10M6 81h10M6 94h10" stroke="white" stroke-width="1.5"/>
+</svg>
+<b></b></div>
+</template>
+<script>
+(function () {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const price = el("price"), qty = el("qty"), books = el("books");
+  const fmt = n => n.toLocaleString("ko-KR");
+  const won = n => fmt(n) + "원";
+  const colors = ["#6bc3b0","#f5c86b","#8eb8d6","#f29c80"];
+  const fields = [
+    {input:price,minButton:el("cheaper"),maxButton:el("dearer"),step:100,limit:999999,name:"단가"},
+    {input:qty,minButton:el("less"),maxButton:el("more"),step:1,limit:999,name:"수량"}
+  ];
+  function read(field) {
+    const s = field.input.value.trim();
+    const n = /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(s) ? Number(s.replace(/,/g,"")) : NaN;
+    return n <= field.limit ? n : NaN;
+  }
+  function illustrate(p,q) {
+    books.replaceChildren();
+    if (!q) {
+      const zero = document.createElement("p");
+      zero.textContent = "주문한 노트가 없어요.";
+      books.append(zero);
+      return;
+    }
+    const count = Math.min(q,4);
+    for (let i=0; i<count; i++) {
+      if (i) {
+        const plus = document.createElement("span");
+        plus.className = "plus";
+        plus.textContent = "+";
+        books.append(plus);
+      }
+      const obj = el("notebook").content.cloneNode(true);
+      const label = obj.querySelector("b");
+      obj.querySelector("svg").style.color = colors[i];
+      label.textContent = won(q>4 && i===3 ? (q-3)*p : p);
+      label.classList.toggle("long",label.textContent.length>6);
+      label.classList.toggle("wide",label.textContent.length>9);
+      if (q>4 && i===3) {
+        obj.querySelector(".lines").remove();
+        obj.querySelector("text").textContent = (q-3)+"권";
+        const book = obj.querySelector("svg");
+        book.style.filter = "drop-shadow(3px -3px #edf4f0) drop-shadow(2px -1px #396461) drop-shadow(3px -3px #8eb8d6)";
+      }
+      books.append(obj);
+    }
+  }
+  function update() {
+    let error = "";
+    const [p,q] = fields.map(f => {
+      const value = read(f);
+      const invalid = !Number.isFinite(value);
+      f.input.setAttribute("aria-invalid",String(invalid));
+      f.input.classList.toggle("long",f.input.value.length>6);
+      f.minButton.disabled = invalid || value===0;
+      f.maxButton.disabled = invalid || value===f.limit;
+      if (invalid && !error) error = f.name + (f.input===price ? "는 " : "은 ") + "0부터 " + fmt(f.limit) + "까지의 정수로 입력해 주세요.";
+      return value;
+    });
+    el("message").textContent = error;
+    books.replaceChildren();
+    el("formula").textContent = error ? "" : won(p)+" × "+fmt(q)+"권";
+    const total = el("total");
+    total.textContent = error ? "" : fmt(p*q);
+    total.classList.toggle("long",p*q>=1000000);
+    el("next").textContent = error ? "—" : won(p*(q+1));
+    if (error) return;
+    const unit = document.createElement("span");
+    unit.className = "unit";
+    unit.textContent = "원";
+    total.append(unit);
+    illustrate(p,q);
+  }
+  function step(f,dir) {
+    const n = read(f);
+    if (!Number.isFinite(n)) return;
+    f.input.value = fmt(Math.min(f.limit,Math.max(0,n + dir*f.step)));
+    update();
+  }
+  fields.forEach(f => {
+    const input = f.input;
+    f.minButton.addEventListener("click",()=>step(f,-1));
+    f.maxButton.addEventListener("click",()=>step(f,1));
+    input.addEventListener("focus",()=>{
+      if (Number.isFinite(read(f))) input.value = String(read(f));
+      input.select();
+    });
+    input.addEventListener("input",update);
+    input.addEventListener("blur",()=>{
+      if (Number.isFinite(read(f))) input.value = fmt(read(f));
+      update();
+    });
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Enter") input.blur();
+      if(e.key==="ArrowUp" || e.key==="ArrowDown") {
+        e.preventDefault();
+        step(f,e.key==="ArrowUp" ? 1 : -1);
+        input.select();
+      }
+    });
+  });
+  el("reset").addEventListener("click",()=>{
+    price.value = "1,200";
+    qty.value = "4";
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>

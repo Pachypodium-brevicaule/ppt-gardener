@@ -14,6 +14,9 @@ def audit(source,output):
     report=json.loads(record.read_text(encoding='utf8'))
     require(report['source_sha256']==digest(source.read_bytes()),'Different source')
     require(report['file_sha256']==digest(output.read_bytes()),'Deck changed after build')
+    if 'prompt_boxes' in report:
+        from prompt_boxes import audit as check_boxes
+        return check_boxes(before,after,report,assets)
     if 'recovery' in report:
         from recovery import restore,match
         info=report['recovery']

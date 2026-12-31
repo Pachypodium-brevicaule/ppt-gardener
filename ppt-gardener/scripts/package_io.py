@@ -229,7 +229,7 @@ def insert(parts,path,region,donor,static):
         obj.find('.//we:webextensionref',ns).set('{%s}id'%R,link(web,WR))
     obj.find('.//a:blip',ns).set('{%s}embed'%R,link(pic,R+'/image'))
     ident=max(int(x) for x in tree.xpath('.//p:cNvPr/@id',namespaces=ns))+1
-    label={'periods':'연도별 합계와 분기 실적','bygroup':'분류별 비교표','reader':'문단별 보고서','gallery':'사진 갤러리','years':region.get('title','')+' 연도별 상세',
+    label={'prompt':'PPT Gardener · HTML','periods':'연도별 합계와 분기 실적','bygroup':'분류별 비교표','reader':'문단별 보고서','gallery':'사진 갤러리','years':region.get('title','')+' 연도별 상세',
            'matrix':'열 그룹별 비교표','records':'항목별 상세표','sections':'주제별 본문','focus':'발표용 항목 강조'}[region['kind']]
     for meta in obj.findall('.//p:cNvPr',ns):
         meta.set('id',str(ident))
